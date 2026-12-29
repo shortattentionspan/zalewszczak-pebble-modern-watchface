@@ -207,7 +207,7 @@ module.exports =
 '  var scale = w / BG_W;' +
 '  var margins = { top: 44 * scale, bottom: 40 * scale, left: 30 * scale, right: 30 * scale };' +
 '  var markerStyle = parseInt(document.getElementById("bigAnalogMarkerStyle").value, 10);' +
-'  var isBitmapStyle = isBitmapMarkerStyleId(markerStyle);' +
+'  var isBitmapStyle = isBitmapMarkerStyleId(markerStyle) && !reversedAsText(markerStyle);' +
 '  if (isBitmapStyle) {' +
 // The watch pads the complications by the margins of the chosen bitmap indices (or the manual sliders).
 '    var auto = document.getElementById("indexMarginAuto");' +
@@ -696,7 +696,8 @@ module.exports =
 '  var roman = document.getElementById("markerTextRoman").checked;' +
 '  var offsetPx = parseFloat(document.getElementById("markerTextOffset").value) || 0;' +
 '  var scale = w / BG_W;' +
-'  ctx.font = canvasFontFor(opt.getAttribute("data-preview") || "", 14 * scale, fontSel.value);' +
+'  var entry = fontLookupEntry(fontSel.value);' +
+'  ctx.font = canvasFontFor(opt.getAttribute("data-preview") || "", (entry.indicesOnly ? entry.sizePx : 14) * scale, fontSel.value);' +
 '  ctx.fillStyle = colors.text;' +
 '  ctx.textAlign = "center"; ctx.textBaseline = "middle";' +
 '  for (var i = 0; i < 12; i++) {' +
@@ -716,7 +717,7 @@ module.exports =
 '  var markerStyle = parseInt(document.getElementById("bigAnalogMarkerStyle").value, 10);' +
 '  if (previewHandsOnly) {' +
 '    /* thumbnail: hands only, no indices */' +
-'  } else if (!isBitmapMarkerStyleId(markerStyle)) {' +
+'  } else if (!isBitmapMarkerStyleId(markerStyle) || reversedAsText(markerStyle)) {' +
 '    var secCfg = readCustomMarkerConfig("sec"), hourCfg = readCustomMarkerConfig("hour");' +
 '    drawMarkerRing(ctx, cx, cy, w, h, secCfg, 60, 5, colors);' +
 '    drawMarkerRing(ctx, cx, cy, w, h, hourCfg, 12, 0, colors);' +
@@ -827,7 +828,7 @@ module.exports =
 '    var bgLum = bgRgb ? (0.3 * bgRgb.r + 0.59 * bgRgb.g + 0.11 * bgRgb.b) : 0;' +
 '    markerTint = bgLum > 127 ? "#000000" : "#FFFFFF";' +
 '  }' +
-'  var markerImageDrawn = !previewHandsOnly && isBitmapMarkerStyleId(markerStyleInt) && drawTintedMarkerBitmap(ctx, markerStyleVal, w, h, markerTint);' +
+'  var markerImageDrawn = !previewHandsOnly && isBitmapMarkerStyleId(markerStyleInt) && !reversedAsText(markerStyleInt) && drawTintedMarkerBitmap(ctx, markerStyleVal, w, h, markerTint);' +
 '  drawBigAnalogPreview(ctx, colors, now, showSeconds, w, h, markerImageDrawn);' +
 '  if (!previewHandsOnly) drawCornersAndEdges(ctx, w, h, colors, h);' +
 '  if (typeof SCREEN_BW !== "undefined" && SCREEN_BW) {' +

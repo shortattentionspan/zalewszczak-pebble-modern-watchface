@@ -245,7 +245,7 @@ function textMarkerBodyHtml(current) {
 
 '    <div id="markerTextOptions" style="' + (current.markerTextTarget && current.markerTextTarget !== '0' ? '' : 'display:none;') + '">' +
 '      <label for="markerTextFont" style="margin-top:10px;">Font</label>' +
-'      <select id="markerTextFont" onchange="onMarkerTextFontChange()" style="display:none;">' + fontOptionsHtml(parseInt(current.markerTextFont || '0', 10), false) + '</select>' +
+'      <select id="markerTextFont" onchange="onMarkerTextFontChange()" style="display:none;">' + fontOptionsHtml(parseInt(current.markerTextFont || '0', 10), true) + '</select>' +
 '      <button type="button" class="font-picker-btn font-picker-trigger" id="markerTextFontTrigger" onclick="openFontPicker(\'markerTextFont\')">' +
 '        <span class="font-picker-preview" id="markerTextFontTriggerPreview"></span>' +
 '        <span class="font-picker-name" id="markerTextFontTriggerName"></span>' +
@@ -298,7 +298,7 @@ function textMarkerModalHtml(current) {
 
 '    <div id="markerTextOptions" style="' + (current.markerTextTarget && current.markerTextTarget !== '0' ? '' : 'display:none;') + '">' +
 '      <label for="markerTextFont" style="margin-top:10px;">Font</label>' +
-'      <select id="markerTextFont" onchange="onMarkerTextFontChange()" style="display:none;">' + fontOptionsHtml(parseInt(current.markerTextFont || '0', 10), false) + '</select>' +
+'      <select id="markerTextFont" onchange="onMarkerTextFontChange()" style="display:none;">' + fontOptionsHtml(parseInt(current.markerTextFont || '0', 10), true) + '</select>' +
 '      <button type="button" class="font-picker-btn font-picker-trigger" id="markerTextFontTrigger" onclick="openFontPicker(\'markerTextFont\')">' +
 '        <span class="font-picker-preview" id="markerTextFontTriggerPreview"></span>' +
 '        <span class="font-picker-name" id="markerTextFontTriggerName"></span>' +

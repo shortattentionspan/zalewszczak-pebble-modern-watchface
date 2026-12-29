@@ -33,6 +33,26 @@ var FONT_LOOKUP = [
   { id: 29, grid: true , label: 'Digital Dream Fat'      , height: 15, preview: 'font-family: \'Digital dream Fat\', \'Courier New\', monospace; letter-spacing: 1px;'                        , small: true , sizePx: 15, sizeCategory: 'S', categories: ['digital', 'bold']                                       , sidesAllowed: null, sidesWithSeconds: null, romanOk: true , resourceName: 'DIGITALDREAMFAT_FONT_15'             , fileName: 'fonts/DIGITALDREAMFAT.ttf'                  , cdn: 'digital-dream-fat' },
 ];
 
+// Digit fonts for the indices only: cut from the pictures by scripts/generate-index-fonts.py (Tally is Bebas).
+// [id, label, px, file], as in src/c/fonts/font_lookup.c; the 144x168 watches have pictures of their own.
+(platform.compact ? [
+  [30, 'Modern', 18, 'IndexModernSmall'], [31, 'Shadow', 20, 'IndexShadow'], [32, 'Bell (12, 3, 6, 9)', 30, 'IndexBell'],
+  [33, 'Tally', 54, null], [35, 'Heavy', 16, 'IndexHeavySmall'], [37, 'Modern P', 21, 'IndexModernPSmall'],
+  [38, 'Squared', 20, 'IndexSquaredSmall'], [39, 'Quickie', 12, 'IndexQuickieSmall']
+] : [
+  [30, 'Modern', 24, 'IndexModern'], [31, 'Shadow', 20, 'IndexShadow'], [32, 'Bell (12, 3, 6, 9)', 30, 'IndexBell'],
+  [33, 'Tally', 54, null], [34, 'Modern Bold', 24, 'IndexModernBold'], [35, 'Modern F', 22, 'IndexModernF'],
+  [36, 'Modern H', 26, 'IndexModernH'], [37, 'Modern P', 25, 'IndexModernP'], [38, 'Modern S', 23, 'IndexModernS'],
+  [39, 'Modern W', 27, 'IndexModernW'], [40, 'Track', 30, 'IndexTrack']
+]).forEach(function (f) {
+  var px = f[2], file = f[3];
+  FONT_LOOKUP.push({
+    id: f[0], label: f[1], height: px, sizePx: px, sizeCategory: px > 30 ? 'L' : (px > 21 ? 'M' : 'S'), small: false,
+    preview: 'font-family: \'' + (file || 'Bebas Neue') + '\', sans-serif;', google: file ? null : 'Bebas Neue', weight: 400,
+    categories: ['stylish'], romanOk: !file, webfontFamily: file, indicesOnly: true
+  });
+});
+
 var FONT_MAX_CONTENT_ID = FONT_LOOKUP.reduce(function (max, f) { return Math.max(max, f.id); }, 0);
 
 var FONT_CATEGORIES = [
@@ -1797,6 +1817,34 @@ Object.keys(MARKER_STYLE_PRESET_INDEX).forEach(function (styleId) {
   };
 });
 
+// Indices pictures with numbers cannot be mirrored: on a reversed dial they are drawn with their digit font instead.
+// picture style -> [font, hour mask]; 585 = hours 12/3/6/9, 1365 = the even ones. Not listed, so left as they are:
+// pictures without numbers and those whose numbers are stretched art no font can stand in for (Fancy, Roman...).
+// A downloaded picture (style 20) is looked up by its file name.
+var MARKER_REVERSE_FIELDS = {};
+(function () {
+  var texts = platform.round ? {
+    '3': [30], '5': [33, 1365], '6': [32, 585], '11': [30, 585], '13': [33], '14': [37], '15': [37, 585], '17': [39], '18': [40]
+  } : (platform.compact ? {
+    '3': [30], '4': [31], '5': [33, 585], '6': [32, 585], '12': [35], '14': [37], '15': [38], '17': [39]
+  } : {
+    '3': [30], '4': [31], '5': [33, 585], '6': [32, 585], '11': [34], '12': [35], '13': [36], '14': [37], '16': [38], '17': [39],
+    'track_background.png': [40]
+  });
+  var ecc = platform.round ? 0 : 100;
+  function ring(thickness, inner) {
+    return markerRingPresetToFields({ style: 2, thickness: thickness, innerThickness: 1, innerEccentricity: ecc,
+      outerEccentricity: ecc, innerBorderPct: inner, outerBorderPct: 100, translucent: false, color: 0 });
+  }
+  Object.keys(texts).forEach(function (styleId) {
+    var t = texts[styleId];
+    MARKER_REVERSE_FIELDS[styleId] = { hour: ring(5, 96), sec: ring(1, 93),
+      text: markerTextPresetToFields({ target: 1, font: t[0], offset: -40, roman: false, hourMask: t[1] || 4095, secondMask: 4095 }) };
+    var download = require('./data/moved-indices').lookup(styleId);
+    if (download) MARKER_REVERSE_FIELDS[download.file] = MARKER_REVERSE_FIELDS[styleId];
+  });
+})();
+
 var FAQ_ITEMS = [
     ['What is Modern?', 'Modern is an analog watchface that I have made a long long time ago that has resonated greatly with pebble community. For long time it was a doormant project that I decided to resurrect and enrich for the next decade of pebbles.'],
     ['Can I use my own picture as the background?', 'Yes. In Style, tick "Use custom background" and pick one of the predefined images, or upload your own into one of 9 slots: crop, pan and zoom it, choose a dithering method and an image style (neutral, black & white, sepia, vivid) and watch the live preview. The picture is converted to the watch\'s 64 colors and sent to the watch when you press Save (it can take around 20 seconds); after that it is stored on the watch and drawn behind the indices. Your 9 images are kept on the phone, so you can switch between them for different styles.'],
@@ -1849,5 +1897,6 @@ module.exports = {
   HAND_PRESETS: HAND_PRESETS,
   HAND_PRESETS_LEGACY: HAND_PRESETS_LEGACY,
   MARKER_STYLE_PRESET_FIELDS: MARKER_STYLE_PRESET_FIELDS,
+  MARKER_REVERSE_FIELDS: MARKER_REVERSE_FIELDS,
   FAQ_ITEMS: FAQ_ITEMS
 };

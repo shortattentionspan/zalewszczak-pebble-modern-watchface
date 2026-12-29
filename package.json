@@ -472,6 +472,187 @@
           "menuIcon": true
         },
         {
+          "type": "font",
+          "name": "INDEX_MODERN_FONT_24",
+          "file": "common/fonts/IndexModern.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERN_FONT_18",
+          "file": "common/fonts/IndexModernSmall.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_SHADOW_FONT_20",
+          "file": "common/fonts/IndexShadow.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_SHADOW_FONT_20",
+          "file": "common/fonts/IndexShadow.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_BELL_FONT_30",
+          "file": "common/fonts/IndexBell.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_BELL_FONT_30",
+          "file": "common/fonts/IndexBell.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_TALLY_FONT_54",
+          "file": "common/fonts/BebasNeueBold.otf",
+          "characterRegex": "[0-9IVX]",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_TALLY_FONT_54",
+          "file": "common/fonts/BebasNeueBold.otf",
+          "characterRegex": "[0-9IVX]",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNBOLD_FONT_24",
+          "file": "common/fonts/IndexModernBold.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNF_FONT_22",
+          "file": "common/fonts/IndexModernF.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_HEAVY_FONT_16",
+          "file": "common/fonts/IndexHeavySmall.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNH_FONT_26",
+          "file": "common/fonts/IndexModernH.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNP_FONT_25",
+          "file": "common/fonts/IndexModernP.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNP_FONT_21",
+          "file": "common/fonts/IndexModernPSmall.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNS_FONT_23",
+          "file": "common/fonts/IndexModernS.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_SQUARED_FONT_20",
+          "file": "common/fonts/IndexSquaredSmall.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_MODERNW_FONT_27",
+          "file": "common/fonts/IndexModernW.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_QUICKIE_FONT_12",
+          "file": "common/fonts/IndexQuickieSmall.ttf",
+          "targetPlatforms": [
+            "flint",
+            "diorite",
+            "basalt"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "INDEX_TRACK_FONT_30",
+          "file": "common/fonts/IndexTrack.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
           "type": "bitmap",
           "name": "MODERN_BACKGROUND",
           "file": "square/indices/modern_background.png",

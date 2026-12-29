@@ -3,6 +3,11 @@ var presetsLookups = require('../presets-lookups');
 var FONT_LOOKUP = presetsLookups.FONT_LOOKUP;
 var esc = require('./config-template').esc;
 var platform = require('../platform');
+var INDEX_FONT_DATA = require('../data/generated/index-font-data');
+
+FONT_LOOKUP.forEach(function (f) {
+  if (f.indicesOnly && f.webfontFamily) { f.webfontUrl = INDEX_FONT_DATA[f.webfontFamily]; f.webfontFormat = 'truetype'; }
+});
 
 function fontFlag(v) {
   if (v === 'false') return false;
@@ -53,8 +58,9 @@ function fontLookupEntry(id) {
   return FONT_LOOKUP[0];
 }
 
-function fontOptionsHtml(selectedId) {
+function fontOptionsHtml(selectedId, indices) {
   return FONT_LOOKUP.filter(function (f) {
+    if (f.indicesOnly && !indices) return false;
     return !platform.compact || platform.BW_FONT_IDS.indexOf(f.id) >= 0 || f.id === selectedId;
   }).sort(function (a, b) {
     var byLabel = String(a.label || '').localeCompare(String(b.label || ''), undefined, { sensitivity: 'base' });

@@ -71,6 +71,19 @@ static const FontLookupEntry FONT_TABLE[] = {
   [27] = { .resource_id = RESOURCE_ID_DIGITALDREAM_FONT_13,  .height = 13, .y_offset = -2 }, // Digital Dream Small
   [28] = { .resource_id = RESOURCE_ID_DIGITALDREAMNARROW_FONT_14,  .height = 14, .y_offset = -2 }, // Digital Dream Narrow Small
   [29] = { .resource_id = RESOURCE_ID_DIGITALDREAMFAT_FONT_15,  .height = 15, .y_offset = -2 }, // Digital Dream Fat Small
+
+  // Digits only, for the indices: cut from the pictures by scripts/generate-index-fonts.py (Tally is Bebas).
+  [30] = { .resource_id = RESOURCE_ID_INDEX_MODERN_FONT_24,         .height = 24, .y_offset = -6 }, // Modern
+  [31] = { .resource_id = RESOURCE_ID_INDEX_SHADOW_FONT_20,         .height = 20, .y_offset = -6 }, // Shadow
+  [32] = { .resource_id = RESOURCE_ID_INDEX_BELL_FONT_30,           .height = 30, .y_offset = -6 }, // Bell
+  [33] = { .resource_id = RESOURCE_ID_INDEX_TALLY_FONT_54,          .height = 54, .y_offset = 9 }, // Tally
+  [34] = { .resource_id = RESOURCE_ID_INDEX_MODERNBOLD_FONT_24,     .height = 24, .y_offset = -6 }, // Modern Bold
+  [35] = { .resource_id = RESOURCE_ID_INDEX_MODERNF_FONT_22,        .height = 22, .y_offset = -6 }, // Modern F
+  [36] = { .resource_id = RESOURCE_ID_INDEX_MODERNH_FONT_26,        .height = 26, .y_offset = -6 }, // Modern H
+  [37] = { .resource_id = RESOURCE_ID_INDEX_MODERNP_FONT_25,        .height = 25, .y_offset = -6 }, // Modern P
+  [38] = { .resource_id = RESOURCE_ID_INDEX_MODERNS_FONT_23,        .height = 23, .y_offset = -6 }, // Modern S
+  [39] = { .resource_id = RESOURCE_ID_INDEX_MODERNW_FONT_27,        .height = 27, .y_offset = -6 }, // Modern W
+  [40] = { .resource_id = RESOURCE_ID_INDEX_TRACK_FONT_30,          .height = 30, .y_offset = -6 }, // Track
 };
 #else
 // B&W (flint, diorite): a 144 px screen needs about 0.72x the sizes, and the 42-49 px system fonts
@@ -117,6 +130,19 @@ static const FontLookupEntry FONT_TABLE[] = {
   [27] = { .resource_id = RESOURCE_ID_DIGITALDREAM_FONT_10,  .height = 10, .y_offset = -1 }, // Digital Dream Small
   [28] = { .resource_id = RESOURCE_ID_DIGITALDREAMNARROW_FONT_10,  .height = 10, .y_offset = -1 }, // Digital Dream Narrow Small
   [29] = { .resource_id = RESOURCE_ID_DIGITALDREAMFAT_FONT_11,  .height = 11, .y_offset = -1 }, // Digital Dream Fat Small
+
+  // Digits only, for the indices (see above).
+  [30] = { .resource_id = RESOURCE_ID_INDEX_MODERN_FONT_18,         .height = 18, .y_offset = -6 }, // Modern
+  [31] = { .resource_id = RESOURCE_ID_INDEX_SHADOW_FONT_20,         .height = 20, .y_offset = -6 }, // Shadow
+  [32] = { .resource_id = RESOURCE_ID_INDEX_BELL_FONT_30,           .height = 30, .y_offset = -6 }, // Bell
+  [33] = { .resource_id = RESOURCE_ID_INDEX_TALLY_FONT_54,          .height = 54, .y_offset = 9 }, // Tally
+  [34] = { .resource_id = RESOURCE_ID_INDEX_MODERN_FONT_18,         .height = 18, .y_offset = -6 }, // Modern Bold: not shipped
+  [35] = { .resource_id = RESOURCE_ID_INDEX_HEAVY_FONT_16,          .height = 16, .y_offset = -6 }, // Heavy
+  [36] = { .resource_id = RESOURCE_ID_INDEX_MODERN_FONT_18,         .height = 18, .y_offset = -6 }, // Modern H: not shipped
+  [37] = { .resource_id = RESOURCE_ID_INDEX_MODERNP_FONT_21,        .height = 21, .y_offset = -6 }, // Modern P
+  [38] = { .resource_id = RESOURCE_ID_INDEX_SQUARED_FONT_20,        .height = 20, .y_offset = -6 }, // Squared
+  [39] = { .resource_id = RESOURCE_ID_INDEX_QUICKIE_FONT_12,        .height = 12, .y_offset = -6 }, // Quickie
+  [40] = { .resource_id = RESOURCE_ID_INDEX_MODERN_FONT_18,         .height = 18, .y_offset = -6 }, // Track: not shipped
 };
 #endif
 

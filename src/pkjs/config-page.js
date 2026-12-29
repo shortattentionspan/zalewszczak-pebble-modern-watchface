@@ -1141,10 +1141,10 @@ configPluginStyles.warningBoxHtml() +
 '      </div>' +
 '    </div>' +
 '    <div class="checkbox-row" style="margin-top:12px;">' +
-'      <input type="checkbox" id="reverseDial" ' + (current.reverseDial ? 'checked' : '') + ' onchange="borderApply()">' +
+'      <input type="checkbox" id="reverseDial" ' + (current.reverseDial ? 'checked' : '') + ' onchange="applyMarkerStylePresetToCustom(document.getElementById(\'bigAnalogMarkerStyle\').value); borderApply()">' +
 '      <label for="reverseDial" style="margin:0;">Reverse (counterclockwise) dial</label>' +
 '    </div>' +
-'    <div class="help">Mirrors the hands, the drawn numerals and the border ring. Indices styles that are pictures with numbers in them (Modern, Shadow, Tally, downloaded ones...) are not mirrored: pick Minimal, Braun, Swiss, Classy or Custom instead.</div>' +
+'    <div class="help">Mirrors the hands, the numerals and the border ring. Indices styles that are pictures with numbers in them (Modern, Shadow, Tally...) are drawn with a matching font instead. Those with rotated or stretched numbers (Fancy, Roman, Modern P Round...) and your own uploads are not mirrored.</div>' +
 '    </div>' +
 '    <div class="anim-group"><div class="anim-group-title">Fonts</div>' +
 '    <div class="field-label-row"><label for="cornerFont">Complications font</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-cornerFont\')">?</button></div>' +
@@ -2248,6 +2248,7 @@ fontManagerSource +
 '    return byLabel || (a.id - b.id);' +
 '  });' +
 '  pickerFonts.forEach(function (f) {' +
+'    if (f.indicesOnly && currentFontPickerRole !== "markerTextFont") return;' +
 '    if (cfg.onlyMainClock && !fontFlag(f.mainClock)) return;' +
 '    if (SCREEN_COMPACT && BW_FONT_IDS.indexOf(f.id) < 0 && f.id !== currentId) return;' +
 '    if (!showIncompatible && !fontFlag(f.small) && f.id !== currentId) return;' +
@@ -2876,6 +2877,11 @@ configPlugins.pluginScript(current, platform.suffix) +
 'function cmHiddenPrefix(kind) { return kind === "hour" ? "customHour" : "customSec"; }' +
 'function cmPopupPrefix(kind) { return kind === "hour" ? "cmHour" : "cmSec"; }' +
 'var MARKER_STYLE_PRESET_FIELDS = ' + JSON.stringify(MARKER_STYLE_PRESET_FIELDS) + ';' +
+'var MARKER_REVERSE_FIELDS = ' + JSON.stringify(PRESETS_LOOKUPS.MARKER_REVERSE_FIELDS) + ';' +
+'function reversedAsText(styleVal) {' + // the fields that stand in for a picture with numbers on a reversed dial, or null
+'  var key = String(styleVal) === "20" && dlCurrent ? dlCurrent.name : styleVal;' +
+'  return (dialDir() < 0 && MARKER_REVERSE_FIELDS[key]) || null;' +
+'}' +
 'var MARKER_PRESETS = {' +
 '  hour: {' +
 '    small:   { Style: "1", Thickness: "1", InnerEcc: "0", OuterEcc: "0", InnerBorder: "0", OuterBorder: "100" },' +
@@ -2897,7 +2903,7 @@ configPlugins.pluginScript(current, platform.suffix) +
 '  });' +
 '});' +
 'function applyMarkerStylePresetToCustom(styleVal) {' +
-'  var fields = MARKER_STYLE_PRESET_FIELDS[styleVal];' +
+'  var fields = MARKER_STYLE_PRESET_FIELDS[styleVal] || reversedAsText(styleVal);' +
 '  if (!fields) return false;' +
 '  ["hour", "sec"].forEach(function (kind) {' +
 '    var hp = cmHiddenPrefix(kind);' +

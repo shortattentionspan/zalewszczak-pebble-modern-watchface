@@ -99,12 +99,16 @@ function storedMarkerStyleId() {
   return id;
 }
 function activeMarkerPresetFields() {
-  return MARKER_STYLE_PRESET_FIELDS[String(storedMarkerStyleId())] || null;
+  var id = String(storedMarkerStyleId());
+  if (MARKER_STYLE_PRESET_FIELDS[id]) return MARKER_STYLE_PRESET_FIELDS[id];
+  if (!reverseDialCode()) return null;
+  var download = id === String(MARKER_STYLE_DOWNLOADED) && require('../bg-image/marker-image-sync').current();
+  return presetsLookups.MARKER_REVERSE_FIELDS[download ? download.name : id] || null;
 }
 function bigAnalogMarkerStyleCode() {
   var id = storedMarkerStyleId();
-  if (require('../data/moved-indices').isMoved(id)) return MARKER_STYLE_DOWNLOADED; // its picture is the downloaded copy
-  return MARKER_STYLE_PRESET_FIELDS[String(id)] ? MARKER_STYLE_CUSTOM : id;
+  if (activeMarkerPresetFields()) return MARKER_STYLE_CUSTOM;
+  return require('../data/moved-indices').isMoved(id) ? MARKER_STYLE_DOWNLOADED : id; // moved: its picture is the downloaded copy
 }
 function bitmapMarkerInvertCode() { return getSetting('CONFIG_BITMAP_MARKER_INVERT', 'false') === 'true' ? 1 : 0; }
 function bitmapMarkerTransparentCode() { return getSetting('CONFIG_BITMAP_MARKER_TRANSPARENT', 'false') === 'true' ? 1 : 0; }

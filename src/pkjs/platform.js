@@ -57,7 +57,7 @@ function bwByte(b) {
 }
 // Fonts a B&W watch has (ids in src/c/fonts/font_lookup.c): the system fonts 0-13 and the custom ones
 // that ship in a small size. Anything else maps to the default Digital Dream (27).
-var BW_FONT_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 19, 20, 22, 23, 26, 27, 28, 29];
+var BW_FONT_IDS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 17, 19, 20, 22, 23, 26, 27, 28, 29, 30, 31, 32, 33, 35, 37, 38, 39];
 function bwFont(id, fallback) {
   if (!compact) return id;
   return BW_FONT_IDS.indexOf(id) >= 0 ? id : (fallback === undefined ? 27 : fallback);
