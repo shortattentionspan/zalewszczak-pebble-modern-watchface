@@ -226,4 +226,5 @@ typedef struct {
   time_t next_style_check;
 
   bool draw_debug;
+  uint8_t reverse_dial; // 1 = the dial runs counterclockwise (hands, numerals, border ring).
 } WatchData;

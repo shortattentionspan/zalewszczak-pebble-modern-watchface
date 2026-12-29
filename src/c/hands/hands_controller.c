@@ -137,6 +137,13 @@ static void hands_controller_update_proc(Layer *layer, GContext *ctx) {
     compute_startup_hand_anim(target_sec_angle, s_startup_anim_elapsed_ms, &sec_angle, &sec_length_scale_1000);
   }
 
+  // Reversed dial: mirror the final angles, so the startup animation is mirrored too.
+  if (s_data->reverse_dial) {
+    hour_angle = (TRIG_MAX_ANGLE - hour_angle) & 0xFFFF;
+    min_angle = (TRIG_MAX_ANGLE - min_angle) & 0xFFFF;
+    sec_angle = (TRIG_MAX_ANGLE - sec_angle) & 0xFFFF;
+  }
+
   hour_length_scale_1000 = (uint16_t)(hour_length_scale_1000 * shrink_1000 / 1000);
   min_length_scale_1000 = (uint16_t)(min_length_scale_1000 * shrink_1000 / 1000);
   sec_length_scale_1000 = (uint16_t)(sec_length_scale_1000 * shrink_1000 / 1000);

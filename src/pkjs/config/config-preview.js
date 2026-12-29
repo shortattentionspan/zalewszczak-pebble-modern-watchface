@@ -683,6 +683,7 @@ module.exports =
 '  for (var i = 0; i < VALUES.length && num > 0; i++) { while (num >= VALUES[i]) { out += SYMBOLS[i]; num -= VALUES[i]; } }' +
 '  return out;' +
 '}' +
+'function dialDir() { return document.getElementById("reverseDial").checked ? -1 : 1; }' +
 'function drawTextMarkers(ctx, cx, cy, w, h, colors) {' +
 '  var target = document.getElementById("markerTextTarget").value;' +
 '  if (target === "0") return;' +
@@ -700,7 +701,7 @@ module.exports =
 '  ctx.textAlign = "center"; ctx.textBaseline = "middle";' +
 '  for (var i = 0; i < 12; i++) {' +
 '    if (!(mask & (1 << i))) continue;' +
-'    var angle = i * 2 * Math.PI / 12;' +
+'    var angle = dialDir() * i * 2 * Math.PI / 12;' +
 '    var offsetPct = Math.max(0, Math.min(100, ring.innerBorderPct + offsetPx));' +
 '    var pos = pointOnRing(cx, cy, w, h, angle, offsetPct, ring.innerEccentricity);' +
 '    var label = isHour ? (i === 0 ? 12 : i) : i * 5;' +
@@ -728,9 +729,9 @@ module.exports =
 '  }' +
 
 '  var hh = now.getHours() % 12, mm = now.getMinutes(), ss = now.getSeconds();' +
-'  var hourAngle = ((hh * 60 + mm) / 720) * 2 * Math.PI;' +
-'  var minAngle = (mm / 60) * 2 * Math.PI;' +
-'  var secAngle = (ss / 60) * 2 * Math.PI;' +
+'  var hourAngle = dialDir() * ((hh * 60 + mm) / 720) * 2 * Math.PI;' +
+'  var minAngle = dialDir() * (mm / 60) * 2 * Math.PI;' +
+'  var secAngle = dialDir() * (ss / 60) * 2 * Math.PI;' +
 '  var shadowAngleDeg = parseFloat(document.getElementById("shadowAngle").value) || 0;' +
 '  var shadowTranslucentStyle = document.getElementById("shadowTranslucent").value !== "false";' +
 '  drawHandFull(ctx, cx, cy, hourAngle, readHandConfig("hour", scale), colors, shadowAngleDeg, shadowTranslucentStyle);' +

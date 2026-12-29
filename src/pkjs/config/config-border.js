@@ -211,7 +211,7 @@ function borderScript() {
 '  return dx >= 0 ? 6 - band : (6 + band) % 12;\n' +
 '}\n' +
 'function drawBorderBand(ctx, w, h, px, look, semi) {\n' +
-'  var scale = w / BG_W, t = Math.max(1, Math.round(px * scale)), nl = look.layers.length;\n' +
+'  var scale = w / BG_W, t = Math.max(1, Math.round(px * scale)), nl = look.layers.length, dir = dialDir();\n' +
 '  var id = ctx.createImageData(w, h), d = id.data;\n' +
 '  for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {\n' +
 '    var depth;\n' +
@@ -223,7 +223,7 @@ function borderScript() {
 '    if (depth >= t) continue;\n' +
 '    if (semi && ((x + y) & 1)) continue;\n' +
 '    var layer = Math.trunc((depth * nl) / t);\n' +
-'    var e = look.layers[layer][borderSectorOf(2 * x + 1 - w, 2 * y + 1 - h)];\n' +
+'    var e = look.layers[layer][borderSectorOf(dir * (2 * x + 1 - w), 2 * y + 1 - h)];\n' +
 '    var c = (semi ? (y & 1) : ((x + y) & 1)) ? e[1] : e[0];\n' +
 '    if (!c) continue;\n' +
 '    var o = (y * w + x) * 4; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;\n' +
@@ -355,7 +355,7 @@ function borderScript() {
 '  ctx.fillStyle = col.text; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "bold 13px sans-serif";\n' +
 '  var cx = w / 2, cy = h / 2, rx = w / 2 - 44, ry = h / 2 - 44;\n' +
 '  for (var s = 0; s < 12; s++) {\n' +
-'    var a = s * Math.PI / 6;\n' +
+'    var a = dialDir() * s * Math.PI / 6;\n' +
 '    var tx = cx + Math.sin(a) * rx * 1.05, ty = cy - Math.cos(a) * ry * 1.05;\n' +
 '    ctx.globalAlpha = (!look.cal && look.hours[s] === 12) ? 0.55 : 1;\n' +
 '    ctx.fillText(look.cal ? (look.hours[s] === 0 ? "now" : "+" + look.hours[s] + "h") : "+" + look.hours[s] + "h", tx, ty);\n' +

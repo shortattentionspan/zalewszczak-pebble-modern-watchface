@@ -10,4 +10,4 @@
 void marker_text_draw(GContext *ctx, GPoint center, GRect screen, FontSlot *font_slot,
                       const MarkerTextConfig *text_cfg, const MarkerRingConfig *hour_cfg,
                       const MarkerRingConfig *second_cfg, GColor color,
-                      bool draw_debug);
+                      bool reverse, bool draw_debug);

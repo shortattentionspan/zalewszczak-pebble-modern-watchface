@@ -85,6 +85,7 @@ module.exports =
 '    CONFIG_BORDER_WEATHER_SCHEME: document.getElementById("borderWeatherScheme").value,' +
 '    CONFIG_BORDER_WEATHER_SHAKE: document.getElementById("borderWeatherShake").checked,' +
 '    CONFIG_BORDER_WEATHER_SEMI: document.getElementById("borderWeatherSemi").checked,' +
+'    CONFIG_REVERSE_DIAL: document.getElementById("reverseDial").checked,' +
 '    CONFIG_DL_LIBRARY_OPS: (typeof dlLibHasOps === "function" && dlLibHasOps()) ? { add: dlLibOps.add.slice(), remove: dlLibOps.remove.slice() } : null,' +
 '    CONFIG_MARKER_APPLY_TICK: (typeof markerApplyTick === "number") ? markerApplyTick : 0,' +
 '    CONFIG_USER_MARKER_PRESETS: (typeof userMarkerPresets === "object") ? userMarkerPresets : undefined,' +

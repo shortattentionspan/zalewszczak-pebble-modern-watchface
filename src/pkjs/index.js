@@ -203,6 +203,7 @@ function buildCurrent() {
     borderWeatherScheme: getSetting('CONFIG_BORDER_WEATHER_SCHEME', '0'),
     borderWeatherShake: getSetting('CONFIG_BORDER_WEATHER_SHAKE', 'false') === 'true',
     borderWeatherSemi: getSetting('CONFIG_BORDER_WEATHER_SEMI', 'false') === 'true',
+    reverseDial: getSetting('CONFIG_REVERSE_DIAL', 'false') === 'true',
     bgSlots: bgImageSync.getSlots(),
     dlIndex: markerImageSync.current(),
     dlLibrary: markerImageSync.library(),
@@ -521,6 +522,7 @@ function applySettingsObject(settings) {
   setSetting('CONFIG_BORDER_WEATHER_SCHEME', (settings.CONFIG_BORDER_WEATHER_SCHEME === '1' || settings.CONFIG_BORDER_WEATHER_SCHEME === '2') ? settings.CONFIG_BORDER_WEATHER_SCHEME : '0');
   setSetting('CONFIG_BORDER_WEATHER_SHAKE', settings.CONFIG_BORDER_WEATHER_SHAKE ? 'true' : 'false');
   setSetting('CONFIG_BORDER_WEATHER_SEMI', settings.CONFIG_BORDER_WEATHER_SEMI ? 'true' : 'false');
+  setSetting('CONFIG_REVERSE_DIAL', settings.CONFIG_REVERSE_DIAL ? 'true' : 'false');
   setSetting('CONFIG_BORDER_WEATHER_PX', String(Math.max(2, Math.min(40, parseInt(settings.CONFIG_BORDER_WEATHER_PX, 10) || 8))));
   bgImageSync.applySlotUpdates(settings.CONFIG_BG_SLOT_UPDATES);
   markerImageSync.applyLibraryOps(settings.CONFIG_DL_LIBRARY_OPS);

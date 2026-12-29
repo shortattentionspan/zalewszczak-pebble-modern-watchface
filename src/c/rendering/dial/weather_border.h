@@ -36,6 +36,7 @@ typedef struct {
   uint8_t semi;    // draw only every other pixel
   uint8_t ink;     // B&W only: packed GColor of the pattern pixels
   uint8_t state;   // WEATHER_BORDER_DATA / _PENDING / _MISSING
+  uint8_t reverse; // sectors run counterclockwise
 } WeatherBorderLook;
 
 // What the ring shows. While the ring is switched on but the phone has sent nothing usable the watch

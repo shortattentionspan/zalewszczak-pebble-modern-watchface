@@ -113,6 +113,7 @@ var FIELD_MAP = {
   borderWeatherScheme: ['CONFIG_BORDER_WEATHER_SCHEME', 's'],
   borderWeatherShake: ['CONFIG_BORDER_WEATHER_SHAKE', 'b'],
   borderWeatherSemi: ['CONFIG_BORDER_WEATHER_SEMI', 'b'],
+  reverseDial: ['CONFIG_REVERSE_DIAL', 'b'],
   customHourStyle: ['CONFIG_CUSTOM_HOUR_STYLE', 's'],
   customHourThickness: ['CONFIG_CUSTOM_HOUR_THICKNESS', 's'],
   customHourInnerThickness: ['CONFIG_CUSTOM_HOUR_INNER_THICKNESS', 's'],

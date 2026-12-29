@@ -418,6 +418,7 @@ function borderWeatherShakeCode() { return getSetting('CONFIG_BORDER_WEATHER_SHA
 function borderWeatherSemiCode() { return getSetting('CONFIG_BORDER_WEATHER_SEMI', 'false') === 'true' ? 1 : 0; }
 function bgTranslucentCode() { return getSetting('CONFIG_BG_TRANSLUCENT', 'false') === 'true' ? 1 : 0; }
 function shakeHandsTranslucentCode() { return getSetting('CONFIG_SHAKE_HANDS_TRANSLUCENT', 'false') === 'true' ? 1 : 0; }
+function reverseDialCode() { return getSetting('CONFIG_REVERSE_DIAL', 'false') === 'true' ? 1 : 0; }
 function borderWeatherPxCode() {
   var v = parseInt(getSetting('CONFIG_BORDER_WEATHER_PX', '8'), 10);
   if (isNaN(v)) v = 8;
@@ -567,6 +568,7 @@ module.exports = {
   borderWeatherSemiCode: borderWeatherSemiCode,
   bgTranslucentCode: bgTranslucentCode,
   shakeHandsTranslucentCode: shakeHandsTranslucentCode,
+  reverseDialCode: reverseDialCode,
   drawFeaturesBeneathHandsCode: drawFeaturesBeneathHandsCode,
   clampInt: clampInt,
   customMarkerStyleCode: customMarkerStyleCode,

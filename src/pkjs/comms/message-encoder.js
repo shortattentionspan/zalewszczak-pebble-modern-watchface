@@ -389,7 +389,8 @@ function populateSettingsFields(dict) {
     bgTranslucentCode(), shakeHandsTranslucentCode(), btLostVibeCode(),
     settingsCodecs.centerCircleOutlineCode(),
     bgImageSync.schemeOverrideCode(),
-    hourlyVibeSoundCode(), btLostBeepCode(), beepVolumeCode() // keep last: matches the order of SETTINGS_BLOB_OFFSETS in comms_decoder.c
+    hourlyVibeSoundCode(), btLostBeepCode(), beepVolumeCode(),
+    settingsCodecs.reverseDialCode() // keep last: matches the order of SETTINGS_BLOB_OFFSETS in comms_decoder.c
   ];
   populateFeatureFields(dict);
   dict['DAILY_STEP_GOAL'] = dailyStepGoalValue();

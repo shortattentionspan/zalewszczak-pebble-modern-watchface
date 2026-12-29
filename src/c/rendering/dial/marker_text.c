@@ -24,7 +24,7 @@ static void int_to_roman(int num, char *buf, size_t buf_size) {
 void marker_text_draw(GContext *ctx, GPoint center, GRect screen, FontSlot *font_slot,
                                const MarkerTextConfig *text_cfg, const MarkerRingConfig *hour_cfg,
                                const MarkerRingConfig *second_cfg, GColor color,
-                               bool draw_debug) {
+                               bool reverse, bool draw_debug) {
   if (text_cfg->target == 0) return;
   bool is_hour = (text_cfg->target == 1);
   const MarkerRingConfig *ring = is_hour ? hour_cfg : second_cfg;
@@ -40,7 +40,7 @@ void marker_text_draw(GContext *ctx, GPoint center, GRect screen, FontSlot *font
   for (int i = 0; i < 12; i++) {
     if (!(mask & (1 << i))) continue;
     
-    int32_t angle = (((int32_t)i * TRIG_MAX_ANGLE) / 12) & 0xFFFF;
+    int32_t angle = (((int32_t)(reverse ? 12 - i : i) * TRIG_MAX_ANGLE) / 12) & 0xFFFF;
     int offset_text_pct = ring->thickness == 0 ? 100 + text_cfg->offset_px : ring->inner_border_pct + text_cfg->offset_px;
     if(offset_text_pct>100) {
       offset_text_pct = 100;

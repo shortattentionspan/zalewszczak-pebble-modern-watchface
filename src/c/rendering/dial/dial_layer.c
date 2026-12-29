@@ -55,7 +55,7 @@ static uint32_t dial_static_signature(const WatchData *d, GSize size,
   h = sig_mix(h, ((uint32_t)bg.argb << 16) | ((uint32_t)main_color.argb << 8) | accent_color.argb);
   // Marker style and everything the rings / numerals / bitmap tint read.
   h = sig_mix(h, ((uint32_t)d->big_analog_marker_style << 8) | (d->bitmap_marker_transparent ? 1u : 0u) | (d->bitmap_marker_invert ? 4u : 0u) |
-                 (d->draw_debug ? 2u : 0u));
+                 (d->draw_debug ? 2u : 0u) | (d->reverse_dial ? 8u : 0u));
   h = sig_bytes(h, &d->custom_hour_marker, sizeof(d->custom_hour_marker));
   h = sig_bytes(h, &d->custom_second_marker, sizeof(d->custom_second_marker));
   h = sig_mix(h, ((uint32_t)d->custom_hour_marker_inner_thickness << 8) | d->custom_second_marker_inner_thickness);

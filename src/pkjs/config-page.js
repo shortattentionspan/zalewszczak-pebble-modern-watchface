@@ -1140,6 +1140,11 @@ configPluginStyles.warningBoxHtml() +
         configBorder.borderSectionHtml(current) +
 '      </div>' +
 '    </div>' +
+'    <div class="checkbox-row" style="margin-top:12px;">' +
+'      <input type="checkbox" id="reverseDial" ' + (current.reverseDial ? 'checked' : '') + ' onchange="borderApply()">' +
+'      <label for="reverseDial" style="margin:0;">Reverse (counterclockwise) dial</label>' +
+'    </div>' +
+'    <div class="help">Mirrors the hands, the drawn numerals and the border ring. Indices styles that are pictures with numbers in them (Modern, Shadow, Tally, downloaded ones...) are not mirrored: pick Minimal, Braun, Swiss, Classy or Custom instead.</div>' +
 '    </div>' +
 '    <div class="anim-group"><div class="anim-group-title">Fonts</div>' +
 '    <div class="field-label-row"><label for="cornerFont">Complications font</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-cornerFont\')">?</button></div>' +

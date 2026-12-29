@@ -51,6 +51,7 @@ bool weather_border_compute(const WatchData *d, time_t now, WeatherBorderLook *o
   if (px > 40) px = 40;
   out->px = (uint8_t)px;
   out->semi = d->border_weather_semi ? 1 : 0;
+  out->reverse = d->reverse_dial;
 
   const uint8_t *b = d->border_data;
   const int layers = b[0] & 3;
@@ -225,7 +226,7 @@ void weather_border_draw(GContext *ctx, const WeatherBorderLook *look, GRect bou
 #endif
       if (semi && ((x + y) & 1)) continue; // checkerboard: draw every other pixel
       int layer = (depth * layers) / t;    // 0 = outermost stripe
-      int s = sector_of(2 * x + 1 - w, dy2);
+      int s = sector_of(look->reverse ? w - 1 - 2 * x : 2 * x + 1 - w, dy2);
 #ifdef PBL_BW
       (void)layer;
       if (!pattern_on(look->c0[0][s], x, y)) continue;
