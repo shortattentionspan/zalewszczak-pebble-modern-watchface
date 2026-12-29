@@ -2,6 +2,7 @@
 #include "./dial_layer.h"
 #include "./dial_animation.h"
 #include "./marker_layer.h"
+#include "./marker_text.h"
 #include "./bg_image_cache.h"
 #include "./weather_border.h"
 #include "./dial_cache.h"
@@ -88,6 +89,7 @@ static void dial_draw_static(GContext *ctx, DialState *state, GRect bounds, GPoi
   state->markers.draw_origin = origin;
   marker_layer_draw(ctx, &state->markers, center, bounds, d, main_color, accent_color, bg,
                     animating ? (d->bg_anim_mode == 2 ? MARKER_DRAW_BASE_BARE : MARKER_DRAW_BASE) : MARKER_DRAW_ALL, false, 0, d->draw_debug);
+  if (!animating) marker_text_draw(ctx, center, bounds, &state->markers.text_font_slot, d, main_color);
 
 }
 
@@ -118,20 +120,20 @@ static void dial_draw_animation_frame(Layer *layer, GContext *ctx, DialState *st
   GPoint center = GPoint(bounds.size.w / 2, bounds.size.h / 2);
   marker_layer_draw(ctx, &state->markers, center, bounds, d, main_color, accent_color, bg,
                     d->bg_anim_mode == 2 ? MARKER_DRAW_HOUR_BUILD : MARKER_DRAW_HOUR, true, progress_1000, d->draw_debug);
+  marker_text_draw(ctx, center, bounds, &state->markers.text_font_slot, d, main_color);
 }
 
 static void dial_draw_cached(Layer *layer, GContext *ctx, DialState *state, GRect bounds, GPoint origin,
                              const WatchData *d, GColor bg, GColor main_color, GColor accent_color,
-                             const WeatherBorderLook *border_in, bool border_on) {
-  const WeatherBorderLook border = *border_in;
+                             const WeatherBorderLook *border, bool border_on) {
   // The launch animation moves the indices every frame, so it cannot use the normal cache.
   bool animating = state->anim_active; // also replays after a style change, whatever the launch setting
   if (animating) {
-    dial_draw_animation_frame(layer, ctx, state, bounds, origin, d, bg, main_color, accent_color, &border, border_on);
+    dial_draw_animation_frame(layer, ctx, state, bounds, origin, d, bg, main_color, accent_color, border, border_on);
     return;
   }
 
-  uint32_t sig = dial_static_signature(d, bounds.size, bg, main_color, accent_color, &border, border_on);
+  uint32_t sig = dial_static_signature(d, bounds.size, bg, main_color, accent_color, border, border_on);
 
   // Fast path: nothing static changed -> one blit.
   if (dial_cache_valid(&state->cache, sig, bounds.size) &&
@@ -142,7 +144,7 @@ static void dial_draw_cached(Layer *layer, GContext *ctx, DialState *state, GRec
   // Rebuild: draw everything once, then snapshot it. The old cache is freed
   // first so two full-layer bitmaps never coexist.
   dial_cache_release(&state->cache);
-  dial_draw_static(ctx, state, bounds, origin, d, bg, main_color, accent_color, &border, border_on, false, 1000);
+  dial_draw_static(ctx, state, bounds, origin, d, bg, main_color, accent_color, border, border_on, false, 1000);
 
   if (dial_cache_failed(&state->cache, sig)) return; // out of memory earlier: stay uncached
 
@@ -192,7 +194,8 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
   GColor bg, main_color, accent_color;
   watch_ui_get_active_color_scheme(d, now, &bg, &main_color, &accent_color);
 
-  WeatherBorderLook border;
+  // Not on the stack: numerals in a custom font need the room (the 144x168 watches froze without it).
+  static WeatherBorderLook border;
   bool border_on = weather_border_compute(d, now, &border);
   border.ink = main_color.argb; // used by the B&W pattern border only
   // "Only on shake": visible just while the show-on-shake window is open.

@@ -1,5 +1,7 @@
 #include "./marker_text.h"
 #include "./marker_layer.h"
+#include "./marker_bitmap.h"
+#include "./marker_download.h"
 #include <string.h>
 
 static void int_to_roman(int num, char *buf, size_t buf_size) {
@@ -22,25 +24,25 @@ static void int_to_roman(int num, char *buf, size_t buf_size) {
 
 
 void marker_text_draw(GContext *ctx, GPoint center, GRect screen, FontSlot *font_slot,
-                               const MarkerTextConfig *text_cfg, const MarkerRingConfig *hour_cfg,
-                               const MarkerRingConfig *second_cfg, GColor color,
-                               bool reverse, bool draw_debug) {
+                               const WatchData *d, GColor color) {
+  const MarkerTextConfig *text_cfg = &d->marker_text;
   if (text_cfg->target == 0) return;
+  if (d->big_analog_marker_style == MARKER_STYLE_DOWNLOADED || marker_style_is_bitmap(d->big_analog_marker_style)) return;
   bool is_hour = (text_cfg->target == 1);
-  const MarkerRingConfig *ring = is_hour ? hour_cfg : second_cfg;
+  const MarkerRingConfig *ring = is_hour ? &d->custom_hour_marker : &d->custom_second_marker;
   uint16_t mask = is_hour ? text_cfg->hour_mask : text_cfg->second_mask;
   if (mask == 0) return;
   GFont font = font_lookup_resolve(font_slot, text_cfg->font_choice);
   int16_t fh = font_lookup_height(text_cfg->font_choice) + font_lookup_y_offset(text_cfg->font_choice);
 // Size the box from the selected font rather than a fixed pixel height.
-  int16_t box_w = fh * 2 + 8, box_h = fh + 6;
+  int16_t box_w = font_lookup_height(text_cfg->font_choice) * 2 + 8, box_h = fh + 6;
 
   graphics_context_set_text_color(ctx, color);
 
   for (int i = 0; i < 12; i++) {
     if (!(mask & (1 << i))) continue;
     
-    int32_t angle = (((int32_t)(reverse ? 12 - i : i) * TRIG_MAX_ANGLE) / 12) & 0xFFFF;
+    int32_t angle = (((int32_t)(d->reverse_dial ? 12 - i : i) * TRIG_MAX_ANGLE) / 12) & 0xFFFF;
     int offset_text_pct = ring->thickness == 0 ? 100 + text_cfg->offset_px : ring->inner_border_pct + text_cfg->offset_px;
     if(offset_text_pct>100) {
       offset_text_pct = 100;
@@ -60,8 +62,6 @@ void marker_text_draw(GContext *ctx, GPoint center, GRect screen, FontSlot *font
 
     GRect box = GRect(pos.x - box_w / 2, pos.y - box_h / 2, box_w, box_h);
     graphics_draw_text(ctx, buf, font, box, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
-    
-    (void)draw_debug;
   }
 }
 

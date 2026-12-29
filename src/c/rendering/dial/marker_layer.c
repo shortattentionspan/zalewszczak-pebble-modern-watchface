@@ -3,7 +3,6 @@
 #include "../render_math.h"
 #include "../../platform/platform_bw.h"
 #include "./marker_bitmap.h"
-#include "./marker_text.h"
 #include <string.h>
 #include <limits.h>
 #ifdef PBL_BW
@@ -290,6 +289,4 @@ void marker_layer_draw(GContext *ctx, MarkerLayerState *state, GPoint center, GR
   const MarkerRingConfig *hour_cfg = &hour_cfg_local;
   draw_marker_ring(ctx, center, screen, hour_cfg, 12, 0, main_color, accent_color, bg_color, anim_active, anim_progress_1000,
                    d->custom_hour_marker_inner_thickness, -1, d->reverse_dial);
-
-  marker_text_draw(ctx, center, screen, &state->text_font_slot, &d->marker_text, hour_cfg, &second_cfg, main_color, d->reverse_dial, draw_debug);
 }
