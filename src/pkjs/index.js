@@ -383,7 +383,8 @@ function buildCurrent() {
 
 Pebble.addEventListener('showConfiguration', function () {
   var html = configPage().buildConfigHtml(buildCurrent());
-  Pebble.openURL('data:text/html;charset=utf-8,' + encodeURIComponent(html));
+  // Escape only what a URL needs: Chromium does not open URLs over 2 MB, and encodeURIComponent adds ~170 KB.
+  Pebble.openURL('data:text/html;charset=utf-8,' + encodeURI(html).replace(/[#?&]/g, encodeURIComponent));
 });
 
 Pebble.addEventListener('webviewclosed', function (e) {
