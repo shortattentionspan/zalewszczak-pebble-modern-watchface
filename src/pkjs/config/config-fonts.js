@@ -5,10 +5,6 @@ var esc = require('./config-template').esc;
 var platform = require('../platform');
 var INDEX_FONT_DATA = require('../data/generated/index-font-data');
 
-FONT_LOOKUP.forEach(function (f) {
-  if (f.indicesOnly && f.webfontFamily) { f.webfontUrl = INDEX_FONT_DATA[f.webfontFamily]; f.webfontFormat = 'truetype'; }
-});
-
 function fontFlag(v) {
   if (v === 'false') return false;
   if (v === 'true') return true;
@@ -44,9 +40,10 @@ function directWebfontStyle() {
   var seen = {};
   var rules = [];
   FONT_LOOKUP.forEach(function (f) {
-    if (!f.webfontUrl || !f.webfontFamily || seen[f.webfontFamily]) return;
+    var url = f.webfontUrl || INDEX_FONT_DATA[f.webfontFamily];
+    if (!url || !f.webfontFamily || seen[f.webfontFamily]) return;
     seen[f.webfontFamily] = true;
-    rules.push("@font-face{font-family:'" + f.webfontFamily + "';src:url('" + f.webfontUrl + "') format('" + (f.webfontFormat || 'woff') + "');font-display:swap;}");
+    rules.push("@font-face{font-family:'" + f.webfontFamily + "';src:url('" + url + "') format('" + (f.webfontFormat || (f.webfontUrl ? 'woff' : 'truetype')) + "');font-display:swap;}");
   });
   return rules.length ? ('<style>' + rules.join('') + '</style>') : '';
 }

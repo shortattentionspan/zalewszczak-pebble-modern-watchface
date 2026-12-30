@@ -73,7 +73,6 @@ var PREVIEW_ICON_IMAGES = require('./data/generated/preview-icon-images');
 var PREVIEW_ICON_TOKENS = require('./config/preview-icons').PREVIEW_ICON_TOKENS;
 
 var EXAMPLE_STYLE_COUNT = require('./config/config-state').EXAMPLE_STYLE_COUNT; // one source of truth (was a stale 5)
-var EXAMPLE_STYLE_IMAGES = platform.shapeImages(require('./data/generated/example-style-images'));
 var EXAMPLE_STYLE_PRESETS = require('./example-style-presets');
 
 var HOURLY_VIBE_DAY_LABELS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
@@ -1793,7 +1792,6 @@ indexMarginSliderHtml('Right', 'indexMarginRight', indexMarginInit[3]) +
 'var WEATHER_ICON_STYLE_NAMES = ["Simple", "Hollow", "Full color"];' +
 'var HAND_STYLE_NAMES = ["Baton", "Galba", "Pencil", "Dauphine", "Sword", "Pomme", "Spade", "Arrow", "Leaf", "Syringe", "Serpentine"];' +
 'var EXAMPLE_STYLE_PRESETS = ' + JSON.stringify(EXAMPLE_STYLE_PRESETS) + ';' +
-'var EXAMPLE_STYLE_IMAGES = ' + JSON.stringify(EXAMPLE_STYLE_IMAGES) + ';' +
 'var s_exampleStyleModalSlot = null;' +
 'var s_exampleStyleModalEntry = null;' +
 // the same detail popup for a style that comes from the GitHub folder (see config-styles-more.js)
@@ -1815,7 +1813,8 @@ indexMarginSliderHtml('Right', 'indexMarginRight', indexMarginInit[3]) +
 '  s_exampleStyleModalSlot = n;' +
 '  s_exampleStyleModalEntry = null;' +
 '  var img = document.getElementById("exampleStyleModalImg");' +
-'  var src = EXAMPLE_STYLE_IMAGES[String(n)];' +
+'  var thumb = document.querySelector(".example-style-btn img[alt=\\"Example style " + n + "\\"]");' +
+'  var src = thumb && thumb.src;' +
 '  img.style.display = src ? "" : "none";' +
 '  img.src = src || "";' +
 '  document.getElementById("exampleStyleModalTitle").textContent = entry.title || ("Example " + n);' +
