@@ -258,6 +258,8 @@ function pluginScript(current, platformSuffix) {
 '    line.innerHTML = "<option value=\\"1\\">Show line 1 of the text</option><option value=\\"2\\">Show line 2 of the text</option><option value=\\"3\\">Show line 3 of the text</option>";\n' +
 '    line.style.display = "none";\n' +
 '    line.onchange = function () { pluginLineChanged(dataSel); };\n' +
+// another entry of the same list may be a number, which has no lines
+'    dataSel.addEventListener("change", function () { if (document.getElementById(dataSel.id + "Prov").style.display !== "none") pluginSyncLine(dataSel); });\n' +
 '    dataSel.parentNode.insertBefore(line, dataSel.nextSibling);\n' +
 '    if (PLUGIN_CAN_SCROLL) {\n' +
 '      var box = document.createElement("div");\n' +
