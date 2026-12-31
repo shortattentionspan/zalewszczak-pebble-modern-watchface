@@ -56,6 +56,7 @@ void primitive_layout_compute(PrimitiveFeature *feature, const FeatureSlot *slot
         int16_t min_space = (font_h * 3) / 10;
         if (min_space < 3) min_space = 3;
         if (advance[i] < min_space) advance[i] = min_space;
+        if (p->aux > 0) advance[i] = p->aux; // fixed width in pixels
       }
     }
   }

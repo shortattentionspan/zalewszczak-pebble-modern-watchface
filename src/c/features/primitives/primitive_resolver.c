@@ -171,6 +171,9 @@ static ResolveResult resolve_clock_and_weather_status(PrimitiveId id, uint8_t au
   // Sized for the longest strftime/snprintf result written below: "11:59:59 PM" (PRIM_TIME_HMS, 12h style) is 11 chars + NUL.
   char buf[16];
   switch (id) {
+    case PRIM_SPACE_1PX:
+      out->aux = 1; // width in pixels
+      // fall through
     case PRIM_SPACE:
       out->kind = PRIMITIVE_KIND_SPACE;
       out->dynamic_color = date_c;
