@@ -71,39 +71,46 @@ void feature_render_draw_slot(GContext *ctx, GRect bounds, const FeatureSlot *sl
     else box_x -= slot->middle_inset;
   }
 
-  if (slot->draw_pill && feature_draw_phase() != FEATURE_PHASE_FILL) {
-    graphics_context_set_fill_color(ctx, slot->pill_bg);
+  if (slot->draw_pill) {
     // Hug the content: pill spans the laid-out feature width plus padding.
     // Horizontal padding per side: rounded ends (~7px) plus an 8px buffer so
     // icons on the left and text overhang on the right are never clipped.
-    const int16_t pad = PL_PILL_PAD;
+    int16_t pad = PL_PILL_PAD;
     // Measure the visible extent (first visible item start to last visible
     // item end) so trailing icon gaps / spacers don't shift the pill off centre.
     int16_t first_x = -1, last_x = 0;
+    bool only_icons = true;
     for (int i = 0; i < slot->primitives.count; i++) {
       const PrimitiveInstance *it = &slot->primitives.items[i];
       if (it->width <= 0) continue;
       int16_t vis = (it->kind == PRIMITIVE_KIND_ICON) ? (it->width > FEATURE_ICON_WIDTH ? it->width - 1 : FEATURE_ICON_WIDTH)
                   : (it->kind == PRIMITIVE_KIND_SPACE ? 0 : it->width - 2);
       if (vis <= 0) continue;
+      if (it->kind != PRIMITIVE_KIND_ICON) only_icons = false;
       if (first_x < 0) first_x = it->x_offset;
       if (it->x_offset + vis > last_x) last_x = it->x_offset + vis;
     }
     if (first_x < 0) { first_x = slot->primitives.items[0].x_offset; last_x = first_x + slot->primitives.total_width; }
     int16_t content_w = last_x - first_x;
     if (content_w > box_w) content_w = box_w;
+    if (only_icons && content_w <= FEATURE_ICON_WIDTH) pad = PL_PILL_PAD / 3; // a single icon: just a snug pill
     int16_t pill_x = box_x + first_x - pad;
     int16_t pill_w = content_w + 2 * pad;
     if (pill_w < CORNER_ROW_H) {
       pill_x -= (CORNER_ROW_H - pill_w) / 2;
       pill_w = CORNER_ROW_H;
     }
+    const int16_t wanted_x = pill_x;
     if (pill_x < bounds.origin.x) pill_x = bounds.origin.x;
     if (pill_x + pill_w > bounds.origin.x + bounds.size.w) {
       pill_x = bounds.origin.x + bounds.size.w - pill_w;
     }
-    graphics_fill_rect(ctx, GRect(pill_x, box_y, pill_w, CORNER_ROW_H),
-                       CORNER_ROW_H / 2, GCornersAll);
+    box_x += pill_x - wanted_x; // a pill moved in from the screen edge takes its content along
+    if (feature_draw_phase() != FEATURE_PHASE_FILL) {
+      graphics_context_set_fill_color(ctx, slot->pill_bg);
+      graphics_fill_rect(ctx, GRect(pill_x, box_y, pill_w, CORNER_ROW_H),
+                         CORNER_ROW_H / 2, GCornersAll);
+    }
   }
 
   uint8_t effective_outline_style = slot->allow_outline ? outline_style : 0;
