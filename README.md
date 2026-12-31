@@ -14,12 +14,12 @@ This is a fork of [Modern Watchface](https://github.com/zalewszczak/pebble-moder
 
 ## Issues found in the original and fixed here
 
-Each fix is its own commit, so it can become a separate pull request.
+Each fix has its own branch, made from the original code with nothing else in it, so it can become a separate pull request.
 
-- **Freeze on 144x168 watches** when the numerals use a custom font (`977bd97`).
-- **Settings page too large:** its address was over the 2 MB browser limit on Pebble Time 2 and Round 2, so settings could fail to open in builds that load the page that way (`e98db89`).
-- **Complication pills:** content was off-center near the screen edge, and the pill was too wide around a single icon (`daabf56`).
-- **Custom complication builder:** the "Show line 1 of the text" menu stayed visible for plugin data that is only a number (`0c154eb`).
+- **Crash on 144x168 watches** when the numerals use a custom font: the watch could freeze or restart, depending on its software version. [`fix-custom-font-freeze`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-custom-font-freeze)
+- **Settings page too large:** its address was over the 2 MB browser limit on Pebble Time 2 and Round 2, so settings could fail to open in builds that load the page that way. [`fix-settings-page-size`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-settings-page-size)
+- **Complication pills:** content was off-center near the screen edge, and the pill was too wide around a single icon. [`fix-pill-centering`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-pill-centering)
+- **Custom complication builder:** the "Show line 1 of the text" menu stayed visible for plugin data that is only a number. [`fix-composer-line-menu`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-composer-line-menu)
 
 ---
 
