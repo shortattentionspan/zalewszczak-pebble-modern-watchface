@@ -202,7 +202,11 @@ function markerTextRomanCode() { return customMarkerSetting('CONFIG_MARKER_TEXT_
 
 function handStyleFieldCode(key, fallback) { return clampInt(getSetting(key, fallback), 0, 10, fallback); }
 function handColorFieldCode(key, fallback) { return clampInt(getSetting(key, fallback), 0, 2, fallback); }
-function handMainColorFieldCode(key, fallback) { return clampInt(getSetting(key, fallback), 0, 3, fallback); }
+// 0-2 = scheme colour, 3 = no fill, 192-255 = the hand's own Pebble colour (not on 1-bit screens)
+function handMainColorFieldCode(key, fallback) {
+  var v = clampInt(getSetting(key, fallback), 0, 255, fallback);
+  return v <= 3 || (v >= 192 && !platform.mono) ? v : fallback;
+}
 // 'false' = none, 'true' = thin, 'thick' = thick: the hand's own outline width, independent of the complications outline
 function handOutlineEnabledCode(key) { var v = getSetting(key, 'false'); return v === 'thick' ? 2 : (v === 'true' ? 1 : 0); }
 function handTranslucentCode(key) { return getSetting(key, 'false') === 'true' ? 1 : 0; }

@@ -8,6 +8,7 @@
 static GColor resolve_scheme_color(uint8_t choice, GColor main_color, GColor accent_color, GColor bg_color) {
   if (choice == 1) return accent_color;
   if (choice == 2) return bg_color;
+  if (choice >= 192) return (GColor){ .argb = choice }; // the hand's own colour
   return main_color; 
 }
 

@@ -478,6 +478,7 @@ module.exports =
 '  if (colorVal === "1") return colors.accent;' +
 '  if (colorVal === "2") return colors.bg;' +
 '  if (colorVal === "3") return null;' +
+'  if (+colorVal >= 192) return hexFromByte(+colorVal);' +
 '  return colors.text;' +
 '}' +
 'function readHandConfig(kind, scale) {' +

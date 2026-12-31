@@ -3553,6 +3553,9 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '    var out = document.getElementById(p + f + "Val");' +
 '    if (el && out) out.textContent = el.value + "px";' +
 '  });' +
+'  var own = +document.getElementById(p + "Color").value, btn = document.getElementById(p + "ColorBtn");' +
+'  btn.style.display = own >= 192 ? "" : "none";' +
+'  if (own >= 192) btn.firstChild.style.background = hexFromByte(own);' +
 '}' +
 'function updateHandFieldVisibility(kind) {' +
 '  var p = hePopupPrefix(kind);' +
@@ -3707,6 +3710,19 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  updatePreview();' +
 '}' +
 'var s_openHandEditorKind = null;' +
+// A hand's own colour is stored as its Pebble colour byte (192-255), which becomes the value of the "Custom" option.
+'function setHandColor(el, v) {' +
+'  var own = el.querySelector(".hand-own-color");' +
+'  if (own && +v >= 192) own.value = v;' +
+'  el.value = v;' +
+'}' +
+'function onHandColorChange(kind) {' +
+'  var id = hePopupPrefix(kind) + "Color", el = document.getElementById(id);' +
+'  var own = el.options[el.selectedIndex].className === "hand-own-color";' +
+'  if (el.value === "custom") setHandColor(el, document.getElementById("customTextValue").value);' +
+'  onHandSliderInput(kind);' +
+'  if (own) openColorPicker(id);' +
+'}' +
 'function onHandSliderInput(kind) {' +
 '  updateHandValLabels(kind);' +
 '  updatePreview();' +
@@ -3734,7 +3750,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '    if (!hidden || !popupEl) return;' +
 // The popup has ONE Outline dropdown (Off / Main / Accent / Background); the stored settings stay enabled flag + colour.
 '    if (f === "OutlineColor") { var oe = document.getElementById(hp + "OutlineEnabled"); popupEl.value = (oe && oe.value === "thick") ? "t" + hidden.value : ((oe && oe.value === "true") ? hidden.value : "off"); return; }' +
-'    if (HE_CHECKBOX_FIELDS.indexOf(f) !== -1) { popupEl.checked = hidden.value === "true"; } else { popupEl.value = hidden.value; }' +
+'    if (HE_CHECKBOX_FIELDS.indexOf(f) !== -1) { popupEl.checked = hidden.value === "true"; } else if (f === "Color") { setHandColor(popupEl, hidden.value); } else { popupEl.value = hidden.value; }' +
 '  });' +
 '  updateHandValLabels(kind);' +
 '  updateHandFieldVisibility(kind);' +
@@ -3921,7 +3937,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '    var dst = document.getElementById(p + f);' +
 '    if (!src || !dst) return;' +
 '    if (f === "OutlineColor") { var so = document.getElementById(srcHp + "OutlineEnabled"); dst.value = (so && so.value === "thick") ? "t" + src.value : ((so && so.value === "true") ? src.value : "off"); return; }' +
-'    if (HE_CHECKBOX_FIELDS.indexOf(f) !== -1) { dst.checked = src.value === "true"; } else { dst.value = src.value; }' +
+'    if (HE_CHECKBOX_FIELDS.indexOf(f) !== -1) { dst.checked = src.value === "true"; } else if (f === "Color") { setHandColor(dst, src.value); } else { dst.value = src.value; }' +
 '  });' +
 '  updateHandValLabels(kind);' +
 '  updateHandFieldVisibility(kind);' +
@@ -4308,7 +4324,9 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var titles = { text: "Pick main color", accent: "Pick accent color", bg: "Pick background color" };' +
 '  document.getElementById("colorPickerTitle").textContent = titles[role] || "Pick a color";' +
 '  renderHexColorGrid();' +
-'  document.getElementById("colorPickerModal").className = "modal-overlay open";' +
+'  var modal = document.getElementById("colorPickerModal");' +
+'  document.body.appendChild(modal);' + // above the Hands popup, and shown while the Colors section is closed
+'  modal.className = "modal-overlay open";' +
 '}' +
 'function closeColorPicker() {' +
 '  document.getElementById("colorPickerModal").className = "modal-overlay";' +
@@ -4430,6 +4448,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 'window.addEventListener("load", adjustTopBarSpacing);' +
 'window.addEventListener("resize", adjustTopBarSpacing);' +
 'function customHiddenIdFor(role, scheme) {' +
+'  if (/^he[A-Z]/.test(role)) return role;' + // a hand's own colour field
 '  var prefix = scheme === "night" ? "night" : "";' +
 '  if (role === "text") return prefix ? "nightCustomTextValue" : "customTextValue";' +
 '  if (role === "accent") return prefix ? "nightCustomAccentValue" : "customAccentValue";' +
@@ -4478,8 +4497,10 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 'function pickColor(byte) {' +
 '  if (!CURRENT_PICKER_ROLE) return;' +
 '  var scheme = CURRENT_PICKER_SCHEME;' +
-'  document.getElementById(customHiddenIdFor(CURRENT_PICKER_ROLE, scheme)).value = byte;' +
+'  var target = document.getElementById(customHiddenIdFor(CURRENT_PICKER_ROLE, scheme));' +
 '  closeColorPicker();' +
+'  if (target.tagName === "SELECT") { setHandColor(target, byte); ["hour", "min", "sec"].forEach(onHandSliderInput); return; }' +
+'  target.value = byte;' +
 '  updateColorRoleButtons(scheme);' +
 '  if (scheme !== "night") updatePreview();' +
 '}' +

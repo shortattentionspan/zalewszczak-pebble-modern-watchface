@@ -118,8 +118,10 @@ function handEditorBodyHtml(kind) {
 '    <div class="help" id="' + p + 'MiddleSecondaryHelp">Middle offset and secondary width change the hand\'s middle/secondary section; the effect depends on the selected hand shape.</div>' +
 
 '    <label for="' + p + 'Color">Color</label>' +
-'    <select id="' + p + 'Color" onchange="onHandSliderInput(\'' + kind + '\')">' + schemeColorOptionsHtml('0') + '<option value="3">None (don\'t fill)</option></select>' +
-'    <div class="help">Removes the fill. Combine with Outline to create a hollow hand.</div>' +
+'    <select id="' + p + 'Color" onchange="onHandColorChange(\'' + kind + '\')">' + schemeColorOptionsHtml('0') + '<option value="3">None (don\'t fill)</option>' +
+(platform.mono ? '' : '<option value="custom" class="hand-own-color">Custom\u2026</option>') + '</select>' +
+'    <button type="button" class="color-role-btn" id="' + p + 'ColorBtn" style="display:none; width:100%; margin-top:6px;" onclick="openColorPicker(\'' + p + 'Color\')"><span class="color-role-swatch"></span><span class="color-role-label">Change color</span></button>' +
+'    <div class="help">None removes the fill; combine it with Outline to create a hollow hand.' + (platform.mono ? '' : ' A custom color stays the same day and night.') + '</div>' +
 
 '    <div class="checkbox-row" style="margin-top:12px;">' +
 '      <input type="checkbox" id="' + p + 'Translucent" onchange="onHandSliderInput(\'' + kind + '\')">' +
