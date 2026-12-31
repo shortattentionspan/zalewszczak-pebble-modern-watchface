@@ -1,3 +1,30 @@
+# Modern Watchface: reverse dial fork
+
+This is a fork of [Modern Watchface](https://github.com/zalewszczak/pebble-modern-watchface) for Pebble by **Łukasz Zalewski**. Many thanks to Łukasz for creating it and sharing the source.
+
+**Objective:** add an option for a reversed (counterclockwise) dial, plus some minor updates to the complications. The changes are kept small so they can be offered back to the original project.
+
+## Major updates
+
+- **Reverse dial:** a checkbox under Style > Border mirrors the hands, numerals, drawn indices and border ring. Off by default.
+- **Fonts for the numbered indices:** the numbers in styles such as Modern, Shadow and Bell are part of a background bitmap image, so they can't simply be mirrored. They were turned into small fonts, which a reversed dial uses automatically. The fonts can also be chosen for the marker text on a normal dial.
+  - Not mirrored: styles with rotated or stretched numbers (Fancy, Roman, Modern P Round, Modern W Round), pictures without numbers, and your own uploads.
+- **Hand colors:** each hand can have its own color, chosen with the color picker. Not available on black-and-white watches.
+- **Notification count:** a new "Count" entry under the Notifications plugin shows how many notifications are on the phone. Android only. It needs the optional Notifications permission and never asks for message text.
+
+## Issues found in the original and fixed here
+
+Each fix is its own commit, so it can become a separate pull request.
+
+- **Freeze on 144x168 watches** when the numerals use a custom font (`977bd97`).
+- **Settings page too large:** its address was over the 2 MB browser limit on Pebble Time 2 and Round 2, so settings could fail to open in builds that load the page that way (`e98db89`).
+- **Complication pills:** content was off-center near the screen edge, and the pill was too wide around a single icon (`daabf56`).
+- **Custom complication builder:** the "Show line 1 of the text" menu stayed visible for plugin data that is only a number (`0c154eb`).
+
+---
+
+*The original README follows.*
+
 # Modern Watchface
 
 Modern is a configurable analog watchface for the Pebble Time 2 (`emery`). It combines a custom-rendered dial and hands with a modular information display. The watch app is written in C; the phone-side JavaScript app supplies settings, weather and astronomy data, location handling, background-image transfer, presets, and scheduled styles.
