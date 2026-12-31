@@ -218,5 +218,7 @@ typedef enum {
   PRIM_TEMP_HIGH_ICON,
   PRIM_TEMP_LOW_ICON,
 
+  PRIM_SPACE_1PX,               // one pixel wide space, to nudge the elements of a custom complication
+
   PRIM_ID_COUNT,
 } PrimitiveId;

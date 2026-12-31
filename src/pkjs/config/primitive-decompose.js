@@ -270,6 +270,7 @@ function normalizePrimitiveSequence(ids) {
 var PRIMITIVE_PALETTE = [
   { group: 'Spacers', items: [
     { id: PRIM.PRIM_SPACE, label: 'Space' },
+    { id: PRIM.PRIM_SPACE_1PX, label: 'Space, 1 pixel' },
     { id: PRIM.PRIM_SLASH, label: 'Slash (/)' },
     { id: PRIM.PRIM_DASH, label: 'Dash (-)' },
     { id: PRIM.PRIM_PAREN_OPEN, label: 'Parenthesis open "("' },
@@ -468,6 +469,7 @@ var PRIMITIVE_PREVIEW_TEXT = {};
 (function () {
   var t = PRIMITIVE_PREVIEW_TEXT;
   t[PRIM.PRIM_SPACE] = ' ';
+  t[PRIM.PRIM_SPACE_1PX] = '\u200A'; // hair space
   t[PRIM.PRIM_SLASH] = '/';
   t[PRIM.PRIM_DASH] = '-';
   t[PRIM.PRIM_WEEKDAY_SHORT_MIXED] = 'Mon';
@@ -628,7 +630,7 @@ var PRIM_PARAM_BY_ID = {};
 PRIMITIVE_PALETTE.forEach(function (g) { g.items.forEach(function (it) { if (it.param) PRIM_PARAM_BY_ID[it.id] = it.param; }); });
 
 function primitiveKindForId(id) {
-  if (id === PRIM.PRIM_SPACE) return 'space';
+  if (id === PRIM.PRIM_SPACE || id === PRIM.PRIM_SPACE_1PX) return 'space';
   if (id === PRIM.PRIM_SLASH || id === PRIM.PRIM_DASH) return 'slash';
   var name = PRIM_NAME_BY_ID[id] || '';
   if (name.indexOf('PRIM_LABEL_') === 0) return 'label';

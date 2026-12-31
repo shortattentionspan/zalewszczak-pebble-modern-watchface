@@ -350,7 +350,7 @@ function primitiveKinds(PRIM) {
     var id = PRIM[name];
     if (!id || name.indexOf('GROUP') >= 0 || name === 'PRIM_ID_COUNT' || name === 'PRIM_PHONE_SLOT') return;
     var d = 't', tag = '';
-    if (name === 'PRIM_SPACE') d = 's';
+    if (/^PRIM_SPACE(_1PX)?$/.test(name)) d = 's';
     else if (/^PRIM_(SLASH|DASH|PAREN_OPEN|PAREN_CLOSE|DOT|COMMA)$/.test(name)) d = 'p';
     else if (/ICON$/.test(name) || name === 'PRIM_MEDIA_PROGRESS_BAR') d = 'i';
     if (/^PRIM_(TIME_HMS|SECOND|SECOND_PAD|SECOND_TENS|SECOND_ONES)$/.test(name)) tag = 'seconds';
