@@ -445,3 +445,20 @@ int16_t feature_icons_plus_gap_width(int icon_kind) {
   if ((unsigned)icon_kind >= 44u) return 0;
   return s_icon_plus_gap_width[icon_kind];
 }
+
+int16_t feature_icons_art_width(int icon_kind) {
+  switch (icon_kind) {
+    case 3: case 35: return 8;                         // battery and its blank stand-in
+    case 4: return 19;                                 // moon
+    case 11: return SUN_TIME_ICON_DRAW_W;
+    case ICON_KIND_PEBBLE_LOGO: return 37;
+    case 15: return 11;                                // pressure trend
+    case 16: case 27: return 13;                       // wind, compass
+    case 30: return PL_ICON_PX(8);                     // forecast offset (half icon)
+    case 31: return PBL_IF_COLOR_ELSE(14, 9);          // phone, with the blank columns left of it mirrored
+    case 32: return PBL_IF_COLOR_ELSE(12, 9);          // media state, same
+    case 34: return PL_PROGRESS_BAR_W;
+    case 38: case 39: case 42: case 43: return 12;     // flame, calendar, high / low arrows
+    default: return FEATURE_ICON_WIDTH;
+  }
+}

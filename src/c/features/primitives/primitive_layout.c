@@ -24,13 +24,13 @@ void primitive_layout_compute(PrimitiveFeature *feature, const FeatureSlot *slot
   for (int i = 0; i < feature->count; i++) {
     PrimitiveInstance *p = &feature->items[i];
     if (p->kind == PRIMITIVE_KIND_ICON) {
-      p->width = FEATURE_ICON_WIDTH;
+      p->width = feature_icons_art_width(p->icon_kind);
       // User-built sequences add no automatic gap after an icon.
       advance[i] = feature->tight ? FEATURE_ICON_WIDTH : feature_icons_plus_gap_width(p->icon_kind);
       if (p->icon_kind == ICON_KIND_PEBBLE_LOGO) {
         // The Pebble logo + battery bar is 40 px wide. It used to be drawn 15 px left of an item that
         // reserved no room at all, which left it 4 px right of centre; now it owns its whole width.
-        p->width = advance[i] = PL_LOGO_W;
+        advance[i] = PL_LOGO_W;
       }
       if (slot->big_icons && advance[i] > 5 && p->icon_kind != ICON_KIND_PEBBLE_LOGO) {
         // Icons drawn 2x: the art is twice as wide, the 5 px gap after it stays.
@@ -90,7 +90,15 @@ void primitive_layout_compute(PrimitiveFeature *feature, const FeatureSlot *slot
   }
   feature->total_width = total_w;
 
-  int16_t start_x = slot->center_horizontal ? (box_w - total_w) / 2
+  // An icon at the end: its trailing gap must not push the centred content to the left.
+  int16_t end_gap = 0;
+  for (int i = feature->count - 1; i >= 0; i--) {
+    if (advance[i] == 0 || feature->items[i].kind == PRIMITIVE_KIND_SPACE) continue;
+    if (feature->items[i].kind == PRIMITIVE_KIND_ICON) end_gap = advance[i] - feature->items[i].width;
+    break;
+  }
+
+  int16_t start_x = slot->center_horizontal ? (box_w - total_w + end_gap) / 2
                     : (!slot->is_left ? box_w - total_w : 0);
   int16_t x = start_x;
   for (int i = 0; i < feature->count; i++) {
