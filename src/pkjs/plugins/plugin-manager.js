@@ -29,6 +29,12 @@ function humanize(s) {
   return String(s || '').replace(/[_-]+/g, ' ').replace(/^\s*[a-z]/, function (c) { return c.toUpperCase(); });
 }
 
+// How many notifications wait on the phone: not a property of the plugin, but the number of its instances.
+var COUNT_LIMIT = 200; // the most instances the Pebble app hands out
+function isNotificationCount(category, item, property) {
+  return category === 'notifications' && item === 'notification' && property === 'count';
+}
+
 function readCatalogue() {
   if (!hasApi()) {
     return { status: 'unsupported', sources: [], imageSources: [], installed: [],
@@ -73,6 +79,15 @@ function readCatalogue() {
             label: humanize(prop)
           });
         });
+        if (isNotificationCount(source.category, item, 'count') && !props.count) {
+          sources.push({
+            key: [plugin.uuid, source.category, item, 'count'].join('|'),
+            plugin: plugin.uuid, pluginName: plugin.name || 'Plugin',
+            category: source.category, item: item, property: 'count', shapes: ['numericValue'],
+            group: (plugin.name || 'Plugin') + ' - ' + humanize(source.category) + ' / ' + humanize(item),
+            label: 'Count'
+          });
+        }
       });
     });
   });
@@ -194,19 +209,21 @@ function subscribe(slot) {
   if (!parsed || !hasApi()) return;
   var key = slotKeys[slot];
   var handle = null, gotData = false;
+  var counting = isNotificationCount(parsed.category, parsed.item, parsed.property);
   try {
     handle = Pebble.subscribeToSource({
       category: parsed.category,
       item: parsed.item,
       plugin: parsed.plugin || undefined,
-      properties: [parsed.property],
+      properties: [counting ? 'app' : parsed.property], // a count needs no text: ask for the app name only
       // The Android Pebble app answers UNKNOWN to a request without a limit (the phone source), so always say
       // how many instances are wanted: the one this slot reads, by its index.
-      limit: parsed.index + 1,
+      limit: counting ? COUNT_LIMIT : parsed.index + 1,
       onData: function (envelope) {
         if (slotKeys[slot] !== key) return;
         gotData = true;
         permissions.mark('plugin:' + key, false);
+        if (counting) { setText(slot, String(((envelope && envelope.instances) || []).length)); return; }
         var inst = envelope && envelope.instances && envelope.instances[parsed.index];
         var text = inst && inst.properties ? textFromPayloads(inst.properties[parsed.property]) : '';
         setText(slot, text || '--');

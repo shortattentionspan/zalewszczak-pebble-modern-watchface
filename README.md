@@ -307,6 +307,7 @@ The watchface has no weather service, API key or account of its own. All weather
 | Location | yes | Plugins require it of any app reading `weather/*`; also used for sunrise/sunset, moon and sky maths. It cannot be dropped while those features exist. The settings page itself asks for the browser location only when you press the locate button. |
 | Calendar | no | Calendar complications and border ring. |
 | ReadMusic | no | Music complication. |
+| Notifications | no | Notification count and other notification data in plugin complications (Android). Only used when you add one. |
 | Internet: api.github.com | no | Lists example styles and downloadable extra indices. |
 | Internet: raw.githubusercontent.com | no | Downloads those files. |
 | Internet: nominatim.openstreetmap.org | no | Place search in settings. |

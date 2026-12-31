@@ -56,6 +56,11 @@
         "required": false
       },
       {
+        "name": "Notifications",
+        "reason": "Shows how many notifications wait on the phone, or the one you choose, in plugin complications. Optional: only used when you add such a complication.",
+        "required": false
+      },
+      {
         "name": "Internet",
         "reason": "Lists the example styles and downloadable resources (extra indices) in the project's GitHub repository. Optional: only used by the settings page and the download buttons.",
         "required": false,
