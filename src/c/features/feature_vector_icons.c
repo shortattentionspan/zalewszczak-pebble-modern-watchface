@@ -191,6 +191,50 @@ void feature_vector_icons_phone(GContext *ctx, GPoint top_left, int size, GColor
   graphics_fill_rect(ctx, GRect(x + 2, y + h - 2 - fill, w - 4, fill), 0, GCornerNone); // x+2 .. x+w-3: one clear pixel before the right outline, as on the left
 }
 
+void feature_vector_icons_watch(GContext *ctx, GPoint top_left, GColor color, int level) {
+  const int x = top_left.x, y = top_left.y, h = FEATURE_WATCH_ICON_H;
+  graphics_context_set_stroke_color(ctx, color);
+  graphics_context_set_fill_color(ctx, color);
+  graphics_context_set_stroke_width(ctx, 1);
+#ifdef PBL_ROUND
+  const int strap_x = 3, strap_w = 7, rows = 9;
+  graphics_draw_circle(ctx, GPoint(x + 6, y + 8), 6);
+#else
+  const int w = FEATURE_WATCH_ICON_W;
+  const int strap_x = 2, strap_w = w - 5, rows = h - 8;
+  graphics_draw_round_rect(ctx, GRect(x, y + 2, w - 1, h - 4), 2);
+  graphics_fill_rect(ctx, GRect(x + w - 1, y + h / 2 - 1, 1, 2), 0, GCornerNone);  // button
+#endif
+  graphics_fill_rect(ctx, GRect(x + strap_x, y, strap_w, 2), 0, GCornerNone);
+  graphics_fill_rect(ctx, GRect(x + strap_x, y + h - 2, strap_w, 2), 0, GCornerNone);
+  // Charge, from the bottom; at least one row unless it is empty.
+  int filled = (rows * level) / 100;
+  if (level > 0 && filled < 1) filled = 1;
+  for (int i = 0; i < filled; i++) {
+#ifdef PBL_ROUND
+    static const uint8_t half[9] = { 1, 3, 3, 4, 4, 4, 3, 3, 1 };
+    graphics_fill_rect(ctx, GRect(x + 6 - half[i], y + 12 - i, 2 * half[i] + 1, 1), 0, GCornerNone);
+#else
+    graphics_fill_rect(ctx, GRect(x + 2, y + h - 5 - i, w - 5, 1), 0, GCornerNone);
+#endif
+  }
+}
+
+void feature_vector_icons_message(GContext *ctx, GPoint top_left, GColor color) {
+  const int x = top_left.x, y = top_left.y, w = FEATURE_MESSAGE_ICON_W;
+  const int band = PBL_IF_COLOR_ELSE(3, 2);  // rows above, between (one less) and below the text lines
+  graphics_context_set_fill_color(ctx, color);
+  graphics_fill_rect(ctx, GRect(x, y, w, band), 1, GCornersTop);
+  graphics_fill_rect(ctx, GRect(x, y + band, 2, 4), 0, GCornerNone);                          // left of the lines
+  graphics_fill_rect(ctx, GRect(x + w - 2, y + band, 2, 4), 0, GCornerNone);                  // right of them
+  graphics_fill_rect(ctx, GRect(x + 2, y + band + 1, w - 4, 2), 0, GCornerNone);              // between them
+  graphics_fill_rect(ctx, GRect(x + w - 5, y + band + 3, 3, 1), 0, GCornerNone);              // the second is shorter
+  graphics_fill_rect(ctx, GRect(x, y + band + 4, w, band), 1, GCornersBottom);
+  for (int i = 0; i < 3; i++) {                                                               // tail
+    graphics_fill_rect(ctx, GRect(x + 2, y + 2 * band + 4 + i, 3 - i, 1), 0, GCornerNone);
+  }
+}
+
 void feature_vector_icons_media_state(GContext *ctx, GPoint top_left, int size, GColor color, uint8_t state) {
   int s = (size * 10) / 16;          // glyph box: 10 on 16, 7 on 12
   int x = top_left.x + 1;

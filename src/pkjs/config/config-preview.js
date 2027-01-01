@@ -79,7 +79,11 @@ module.exports =
 'var PREVIEW_FLAME_URI = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'14\' viewBox=\'0 0 12 14\'><polygon fill=\'#000\' points=\'6,0 8,3 11,7 11,10 9,13 6,14 3,13 1,10 1,7 3,5 4,8 5,4\'/></svg>");' +
 'var PREVIEW_HI_URI = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'14\' viewBox=\'0 0 12 14\'><path fill=\'#000\' d=\'M0 0h12v2H0zM5 3h2l5 5H8v6H4V8H0z\'/></svg>");' +
 'var PREVIEW_LO_URI = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'12\' height=\'14\' viewBox=\'0 0 12 14\'><path fill=\'#000\' d=\'M0 12h12v2H0zM4 0h4v6h4l-5 5H5L0 6h4z\'/></svg>");' +
+'var PREVIEW_WATCH_URI = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'11\' height=\'16\' viewBox=\'0 0 11 16\'><path fill=\'#000\' fill-rule=\'evenodd\' d=\'M2 0h6v2h1v1h1v4h1v2h-1v4h-1v1h-1v2H2v-2H1v-1H0V3h1V2h1zM1 3v10h8V3zM2 6h6v6H2z\'/></svg>");' +
+'var PREVIEW_MSG_URI = "data:image/svg+xml;utf8," + encodeURIComponent("<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'14\' height=\'13\' viewBox=\'0 0 14 13\'><path fill=\'#000\' fill-rule=\'evenodd\' d=\'M1 0h12v1h1v8h-1v1H5v1H4v1H3v1H2v-3H1V9H0V1h1zM2 3v1h10V3zM2 6v1h7V6z\'/></svg>");' +
 'function previewIconSource(style, name) {' +
+'  if (name === "__watch") return PREVIEW_WATCH_URI;' +
+'  if (name === "__msg") return PREVIEW_MSG_URI;' +
 '  if (name === "__flame") return PREVIEW_FLAME_URI;' +
 '  if (name === "__hi") return PREVIEW_HI_URI;' +
 '  if (name === "__lo") return PREVIEW_LO_URI;' +

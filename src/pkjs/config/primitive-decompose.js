@@ -359,6 +359,7 @@ var PRIMITIVE_PALETTE = [
     { id: PRIM.PRIM_CALORIES_VALUE, label: 'Calories burned (kcal)' },
     { id: PRIM.PRIM_CALORIES_ACTIVE_VALUE, label: 'Active calories (kcal)' },
     { id: PRIM.PRIM_BATTERY_ICON, label: 'Battery icon' },
+    { id: PRIM.PRIM_WATCH_BATTERY_ICON, label: 'Battery icon (watch)' },
     { id: PRIM.PRIM_BATTERY_PCT_TEXT, label: 'Battery %' },
     { id: PRIM.PRIM_BATTERY_LOGO_ICON, label: 'Pebble battery logo' },
     { id: PRIM.PRIM_BLUETOOTH_ICON, label: 'Bluetooth icon' },
@@ -371,6 +372,7 @@ var PRIMITIVE_PALETTE = [
     { id: PRIM.PRIM_BELL_ODD_ICON, label: 'Hourly beep bell (only while on)' },
     { id: PRIM.PRIM_PHONE_ICON, label: 'Phone battery icon' },
     { id: PRIM.PRIM_PHONE_BATTERY_TEXT, label: 'Phone battery %' },
+    { id: PRIM.PRIM_MESSAGE_ICON, label: 'Message bubble icon' },
     { id: PRIM.PRIM_MEDIA_ART_ICON, label: 'Music: album art (Android)' },
     { id: PRIM.PRIM_MEDIA_STATE_ICON, label: 'Music: play/pause icon (Android)' },
     { id: PRIM.PRIM_MEDIA_PROGRESS_BAR, label: 'Music: progress bar (Android)' },
@@ -505,6 +507,8 @@ var PRIMITIVE_PREVIEW_TEXT = {};
   t[PRIM.PRIM_CALORIES_VALUE] = '1840';
   t[PRIM.PRIM_CALORIES_ACTIVE_VALUE] = '420';
   t[PRIM.PRIM_BATTERY_ICON] = '(batt)';
+  t[PRIM.PRIM_WATCH_BATTERY_ICON] = '(watch)';
+  t[PRIM.PRIM_MESSAGE_ICON] = '(msg)';
   t[PRIM.PRIM_BATTERY_PCT_TEXT] = '80%';
   t[PRIM.PRIM_BATTERY_LOGO_ICON] = 'LOGO';
   t[PRIM.PRIM_BLUETOOTH_ICON] = '(bt)';

@@ -24,3 +24,11 @@ void feature_vector_icons_flame(GContext *ctx, GPoint top_left, GColor color);
 void feature_vector_icons_temp_arrow(GContext *ctx, GPoint top_left, GColor color, bool high);
 // Plain calendar page, 12 x 13 px.
 void feature_vector_icons_calendar(GContext *ctx, GPoint top_left, GColor color);
+// Watch glyph that fills with the charge (0-100): round on round watches, else square with a button.
+#define FEATURE_WATCH_ICON_W PBL_IF_ROUND_ELSE(13, PBL_IF_COLOR_ELSE(11, 9))
+#define FEATURE_WATCH_ICON_H PBL_IF_ROUND_ELSE(17, PBL_IF_COLOR_ELSE(16, 14))
+void feature_vector_icons_watch(GContext *ctx, GPoint top_left, GColor color, int level);
+// Message bubble with two lines of text.
+#define FEATURE_MESSAGE_ICON_W PBL_IF_COLOR_ELSE(14, 11)
+#define FEATURE_MESSAGE_ICON_H PBL_IF_COLOR_ELSE(13, 11)
+void feature_vector_icons_message(GContext *ctx, GPoint top_left, GColor color);

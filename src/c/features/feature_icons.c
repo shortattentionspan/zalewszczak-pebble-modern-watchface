@@ -330,6 +330,30 @@ static void draw_icon(GContext *ctx, uint8_t icon_kind, int16_t icon_extra,
       feature_vector_icons_phone(ctx, pos, ICON_DRAW_H, color, icon_extra, icon_flag);
       return;
     }
+    case 44: { // watch (icon_extra = charge 0-100, icon_flag = charging)
+      GPoint pos = GPoint(icon_x, box_y + (row_height - FEATURE_WATCH_ICON_H) / 2);
+      if (do_outline) {
+        for (int i = 0; i < offs_n; i++) {
+          feature_vector_icons_watch(ctx, GPoint(pos.x + offs[i].x, pos.y + offs[i].y), outline_color, 0);
+        }
+      }
+      if (!fill) return;
+      draw_debug_marker_point(ctx, draw_debug, pos, GColorMagenta);
+      feature_vector_icons_watch(ctx, pos, icon_flag ? PBL_IF_COLOR_ELSE(GColorGreen, color) : color, icon_extra);
+      return;
+    }
+    case 45: { // message bubble
+      GPoint pos = GPoint(icon_x, box_y + (row_height - FEATURE_MESSAGE_ICON_H) / 2);
+      if (do_outline) {
+        for (int i = 0; i < offs_n; i++) {
+          feature_vector_icons_message(ctx, GPoint(pos.x + offs[i].x, pos.y + offs[i].y), outline_color);
+        }
+      }
+      if (!fill) return;
+      draw_debug_marker_point(ctx, draw_debug, pos, GColorMagenta);
+      feature_vector_icons_message(ctx, pos, color);
+      return;
+    }
     case 32: { // media state (icon_extra: 0 note, 1 play, 2 pause)
       GPoint pos = GPoint(icon_x, box_y + (row_height - ICON_DRAW_H) / 2);
       if (do_outline) {
@@ -410,7 +434,7 @@ void feature_icons_draw_render_icon(GContext *ctx, uint8_t icon_kind, int16_t ic
 // On B&W watches the bitmap icons are 3/4 the size, so their widths scale (PL_ICON_PX); the
 // vector-drawn ones (battery 3, moon 4, pressure 15, wind 16, altitude 17, compass 27) keep their
 // pixel size and so keep their width.
-static const uint8_t s_icon_plus_gap_width[44] = {
+static const uint8_t s_icon_plus_gap_width[46] = {
   [1] = PL_ICON_PX(20), [2] = PL_ICON_PX(20), [3] = 13, [4] = 21,
   [5] = PL_ICON_PX(20), [6] = PL_ICON_PX(20), [7] = PL_ICON_PX(20), [8] = PL_ICON_PX(20),
   [9] = PL_ICON_PX(20), [10] = PL_ICON_PX(20),
@@ -439,10 +463,12 @@ static const uint8_t s_icon_plus_gap_width[44] = {
   [39] = 17,
   // Bell (40) and its blank odd-state stand-in (41).
   [40] = PL_ICON_PX(20), [41] = PL_ICON_PX(20),
+  // Watch battery and message bubble (vector, their width + 5 px gap).
+  [44] = FEATURE_WATCH_ICON_W + 5, [45] = FEATURE_MESSAGE_ICON_W + 5,
 };
 
 int16_t feature_icons_plus_gap_width(int icon_kind) {
-  if ((unsigned)icon_kind >= 44u) return 0;
+  if ((unsigned)icon_kind >= 46u) return 0;
   return s_icon_plus_gap_width[icon_kind];
 }
 
@@ -459,6 +485,8 @@ int16_t feature_icons_art_width(int icon_kind) {
     case 32: return PBL_IF_COLOR_ELSE(12, 9);          // media state, same
     case 34: return PL_PROGRESS_BAR_W;
     case 38: case 39: case 42: case 43: return 12;     // flame, calendar, high / low arrows
+    case 44: return FEATURE_WATCH_ICON_W;
+    case 45: return FEATURE_MESSAGE_ICON_W;
     default: return FEATURE_ICON_WIDTH;
   }
 }
