@@ -198,7 +198,12 @@ void feature_vector_icons_watch(GContext *ctx, GPoint top_left, GColor color, in
   graphics_context_set_stroke_width(ctx, 1);
 #ifdef PBL_ROUND
   const int strap_x = 3, strap_w = 7, rows = 9;
-  graphics_draw_circle(ctx, GPoint(x + 6, y + 8), 6);
+  // The case is an octagon of whole pixels: a circle this small is mostly grey antialiasing.
+  for (int dy = -6; dy <= 6; dy++) {
+    const int d = abs(dy), half = d <= 2 ? 6 : 8 - d;
+    graphics_fill_rect(ctx, GRect(x + 6 - half, y + 8 + dy, d == 6 ? 5 : 1, 1), 0, GCornerNone);
+    graphics_fill_rect(ctx, GRect(x + 6 + half, y + 8 + dy, 1, 1), 0, GCornerNone);
+  }
 #else
   const int w = FEATURE_WATCH_ICON_W;
   const int strap_x = 2, strap_w = w - 5, rows = h - 8;
@@ -212,7 +217,7 @@ void feature_vector_icons_watch(GContext *ctx, GPoint top_left, GColor color, in
   if (level > 0 && filled < 1) filled = 1;
   for (int i = 0; i < filled; i++) {
 #ifdef PBL_ROUND
-    static const uint8_t half[9] = { 1, 3, 3, 4, 4, 4, 3, 3, 1 };
+    static const uint8_t half[9] = { 1, 2, 3, 4, 4, 4, 3, 2, 1 };
     graphics_fill_rect(ctx, GRect(x + 6 - half[i], y + 12 - i, 2 * half[i] + 1, 1), 0, GCornerNone);
 #else
     graphics_fill_rect(ctx, GRect(x + 2, y + h - 5 - i, w - 5, 1), 0, GCornerNone);
