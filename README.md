@@ -21,6 +21,7 @@ Each fix has its own branch, made from the original code with nothing else in it
 - **Settings page too large:** its address was over the 2 MB browser limit on Pebble Time 2 and Round 2, so settings could fail to open in builds that load the page that way. [`fix-settings-page-size`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-settings-page-size)
 - **Complication pills:** content was off-center near the screen edge, and the pill was too wide around a single icon. [`fix-pill-centering`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-pill-centering)
 - **Icon centering:** a single icon or the Pebble logo in a center slot was drawn about 2 pixels too far left. [`fix-icon-centering`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-icon-centering)
+- **Flash after the hourly chime:** it hardly showed on a hand in the accent color. Now it shows with any color, and the hour and minute hands flash in turn. [`fix-hand-flash`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-hand-flash)
 - **Custom complication builder:** the "Show line 1 of the text" menu stayed visible for plugin data that is only a number. [`fix-composer-line-menu`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-composer-line-menu)
 
 ---
