@@ -17,11 +17,7 @@ void hourly_vibration_handle_minute(struct tm *tick_time);
 // that accompanies each vibration actually firing (not just each
 // scheduled check) -- see hourly_vibration_handle_minute()'s call to
 // it. hourly_vibration_flash_is_inverted() only means anything while
-// hourly_vibration_flash_is_active() is true.
+// hourly_vibration_flash_is_active() is true: the hour hand is "off" while
+// it is set, the minute hand while it is not.
 bool hourly_vibration_flash_is_active(void);
 bool hourly_vibration_flash_is_inverted(void);
-// True: flash the analog hour hand (this firing is on a 60-minute
-// schedule). False: flash the minute hand instead. Digital layouts
-// flash the clock font in both cases and can ignore this.
-bool hourly_vibration_flash_targets_hour_hand(void);
-
