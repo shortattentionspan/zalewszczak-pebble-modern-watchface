@@ -5,6 +5,8 @@ var PREVIEW_ICON_TOKENS = {
   hi: '__hi', // high / low temperature arrows: drawn by the settings page itself
   lo: '__lo',
   flame: '__flame', // drawn by the settings page itself (the watch draws it as a vector glyph)
+  watch: '__watch', // same
+  msg: '__msg',
   bt: 'bluetooth',
   quiet: 'quiet_time',
   spkr: 'quiet_time_muted',

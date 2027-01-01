@@ -220,5 +220,8 @@ typedef enum {
 
   PRIM_SPACE_1PX,               // one pixel wide space, to nudge the elements of a custom complication
 
+  PRIM_WATCH_BATTERY_ICON,      // watch glyph that fills with the watch's own charge, to pair with PRIM_PHONE_ICON
+  PRIM_MESSAGE_ICON,            // message bubble, for a notification count
+
   PRIM_ID_COUNT,
 } PrimitiveId;

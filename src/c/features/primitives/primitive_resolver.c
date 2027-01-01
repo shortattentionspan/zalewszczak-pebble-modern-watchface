@@ -396,10 +396,12 @@ static ResolveResult resolve_health_and_device(PrimitiveId id, uint8_t aux_in, c
     }
     case PRIM_BATTERY_ICON:
     case PRIM_BATTERY_PCT_TEXT:
+    case PRIM_WATCH_BATTERY_ICON:
     case PRIM_BATTERY_LOGO_ICON: {
       BatteryChargeState bs = battery_state_service_peek();
       GColor c = bs.is_charging ? GColorGreen : feature_colors_red_green_gradient((uint8_t)bs.charge_percent);
       if (id == PRIM_BATTERY_LOGO_ICON) { resolve_icon(out, 12, bs.charge_percent, bs.is_charging, c); return RES_OK; }
+      if (id == PRIM_WATCH_BATTERY_ICON) { resolve_icon(out, 44, bs.charge_percent, bs.is_charging, c); return RES_OK; }
       if (id == PRIM_BATTERY_ICON) { resolve_icon(out, 3, bs.charge_percent, bs.is_charging, c); return RES_OK; }
       char pbuf[8];
       snprintf(pbuf, sizeof(pbuf), bs.is_charging ? "%d%%+" : "%d%%", bs.charge_percent);
@@ -444,6 +446,10 @@ static ResolveResult resolve_health_and_device(PrimitiveId id, uint8_t aux_in, c
       out->force_color = true;
       return RES_OK;
     }
+    case PRIM_MESSAGE_ICON:
+      resolve_icon(out, 45, 0, false, GColorWhite);
+      out->dynamic_is_main = true;
+      return RES_OK;
     case PRIM_BELL_ICON:
     case PRIM_BELL_ODD_ICON: {
 #ifdef PBL_SPEAKER
