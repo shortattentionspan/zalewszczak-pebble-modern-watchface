@@ -11,7 +11,6 @@ static AppTimer *s_flash_timer;
 static bool s_flash_active;
 static bool s_flash_inverted;
 static uint16_t s_flash_elapsed_ms;
-static bool s_flash_targets_hour_hand;
 static HourlyVibrationFlashHandler s_flash_handler;
 static void *s_flash_context;
 
@@ -61,14 +60,11 @@ static void flash_timer_callback(void *context) {
   if (s_flash_handler) s_flash_handler(s_flash_context);
 }
 
-// this_fire_interval_min is 0 for mode 1 ("on full hours" -- always a
-// 60-minute cadence); mode 2 passes its own configured interval.
-static void start_flash(int this_fire_interval_min) {
+static void start_flash(void) {
   if (s_flash_timer) app_timer_cancel(s_flash_timer);
   s_flash_active = true;
   s_flash_inverted = true; // starts inverted for the first second
   s_flash_elapsed_ms = 0;
-  s_flash_targets_hour_hand = (this_fire_interval_min == 0) || (this_fire_interval_min == 60);
   s_flash_timer = app_timer_register(VIBE_FLASH_STEP_MS, flash_timer_callback, NULL);
   if (s_flash_handler) s_flash_handler(s_flash_context);
 }
@@ -112,7 +108,7 @@ void hourly_vibration_handle_minute(struct tm *tick_time) {
   if (!s_data->hourly_vibe_override_quiet && quiet_time_is_active()) return;
 
   trigger_vibration();
-  start_flash(s_data->hourly_vibe_mode == 1 ? 0 : interval);
+  start_flash();
 }
 
 bool hourly_vibration_flash_is_active(void) {
@@ -121,8 +117,4 @@ bool hourly_vibration_flash_is_active(void) {
 
 bool hourly_vibration_flash_is_inverted(void) {
   return s_flash_active && s_flash_inverted;
-}
-
-bool hourly_vibration_flash_targets_hour_hand(void) {
-  return s_flash_targets_hour_hand;
 }
