@@ -27,6 +27,10 @@ void primitive_layout_compute(PrimitiveFeature *feature, const FeatureSlot *slot
       p->width = feature_icons_art_width(p->icon_kind);
       // User-built sequences add no automatic gap after an icon.
       advance[i] = feature->tight ? FEATURE_ICON_WIDTH : feature_icons_plus_gap_width(p->icon_kind);
+      // The battery (and its blank stand-in) is only half as wide as the other icons: keep its usual gap.
+      if ((p->icon_kind == 3 || p->icon_kind == 35) && advance[i] > feature_icons_plus_gap_width(3)) {
+        advance[i] = feature_icons_plus_gap_width(3);
+      }
       if (p->icon_kind == ICON_KIND_PEBBLE_LOGO) {
         // The Pebble logo + battery bar is 40 px wide. It used to be drawn 15 px left of an item that
         // reserved no room at all, which left it 4 px right of centre; now it owns its whole width.
