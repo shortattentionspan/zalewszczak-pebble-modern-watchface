@@ -71,6 +71,15 @@ static void compute_startup_hand_anim(int32_t target_angle, uint16_t elapsed_ms,
   }
 }
 
+// The "off" look of a flashing hand: fill and outline swap colours, so it shows with any hand colour. Without an
+// outline of another colour the fill becomes the background colour. (Choices: 0 main, 2 background, 3 no fill.)
+static void flash_hand(HandConfig *cfg) {
+  const uint8_t fill = cfg->color;
+  if (cfg->outline_enabled && cfg->outline_color != fill) cfg->color = cfg->outline_color;
+  else cfg->color = (fill == 2) ? 0 : 2;
+  if (fill != 3) cfg->outline_color = fill;
+}
+
 static void hands_controller_update_proc(Layer *layer, GContext *ctx) {
 
   GRect bounds = layer_get_unobstructed_bounds(layer);
@@ -153,20 +162,13 @@ static void hands_controller_update_proc(Layer *layer, GContext *ctx) {
     sec_cfg.translucent = true;
   }
 
-  // Hourly-vibration flash: for the flash's whole duration, one of
-  // the hour/minute hands (see hourly_vibration.h's own comment on
-  // which) swaps main/background color for one second out of every
-  // two -- an inverted-colors blink rather than a font change, since
-  // hands don't have one.
-  bool flash_inverted = hourly_vibration_flash_is_inverted();
-  bool flash_hour = flash_inverted && hourly_vibration_flash_targets_hour_hand();
-  bool flash_min = flash_inverted && !hourly_vibration_flash_targets_hour_hand();
-  GColor hour_main = flash_hour ? bg : main_color, hour_bg = flash_hour ? main_color : bg;
-  GColor min_main = flash_min ? bg : main_color, min_bg = flash_min ? main_color : bg;
+  // Hourly-vibration flash: the two hands blink in turn, one second each.
+  if (hourly_vibration_flash_is_active()) {
+    flash_hand(hourly_vibration_flash_is_inverted() ? &hour_cfg : &min_cfg);
+  }
 
-
-  hand_layer_draw(ctx, center, hour_angle, &hour_cfg, hour_main, accent_color, hour_bg, s_data->shadow_translucent, s_data->shadow_angle_deg, hour_length_scale_1000);
-  hand_layer_draw(ctx, center, min_angle, &min_cfg, min_main, accent_color, min_bg, s_data->shadow_translucent, s_data->shadow_angle_deg, min_length_scale_1000);
+  hand_layer_draw(ctx, center, hour_angle, &hour_cfg, main_color, accent_color, bg, s_data->shadow_translucent, s_data->shadow_angle_deg, hour_length_scale_1000);
+  hand_layer_draw(ctx, center, min_angle, &min_cfg, main_color, accent_color, bg, s_data->shadow_translucent, s_data->shadow_angle_deg, min_length_scale_1000);
   if (show_second_hand) {
     hand_layer_draw(ctx, center, sec_angle, &sec_cfg, main_color, accent_color, bg, s_data->shadow_translucent, s_data->shadow_angle_deg, sec_length_scale_1000);
   }
