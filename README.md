@@ -12,6 +12,7 @@ This is a fork of [Modern Watchface](https://github.com/zalewszczak/pebble-moder
 - **Hand colors:** each hand can have its own color, chosen with the color picker. Not available on black-and-white watches.
 - **Notification count:** a new "Count" entry under the Notifications plugin shows how many notifications are on the phone. Android only. It needs the optional Notifications permission and never asks for message text.
 - **1 pixel space:** a new "Space, 1 pixel" element in the custom complication builder, to nudge things into place.
+- **New icons** for custom complications: a watch that fills with the watch's charge, to go with the phone battery icon, and a message bubble for the notification count.
 
 ## Issues found in the original and fixed here
 
@@ -22,6 +23,7 @@ Each fix has its own branch, made from the original code with nothing else in it
 - **Complication pills:** content was off-center near the screen edge, and the pill was too wide around a single icon. [`fix-pill-centering`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-pill-centering)
 - **Icon centering:** a single icon or the Pebble logo in a center slot was drawn about 2 pixels too far left. [`fix-icon-centering`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-icon-centering)
 - **Flash after the hourly chime:** it hardly showed on a hand in the accent color. Now it shows with any color, and the hour and minute hands flash in turn. [`fix-hand-flash`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-hand-flash)
+- **Battery icon gap:** in a custom complication the gap after the battery icon was 3 pixels wider than in the ready-made one. [`fix-battery-gap`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-battery-gap)
 - **Custom complication builder:** the "Show line 1 of the text" menu stayed visible for plugin data that is only a number. [`fix-composer-line-menu`](https://github.com/shortattentionspan/zalewszczak-pebble-modern-watchface/tree/fix-composer-line-menu)
 
 ---
